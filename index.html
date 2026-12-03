@@ -2,17 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>National Command Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, conventional executive dashboard — plain section titles, the finding in one line, evidence below
    IDEA: a government operations console: sidebar of sections, status dots, cards of figures with sources
    PICTURE: the overview's summary card (sentence, five numbers, three alerts), then the 64-district map
    COLOUR and TYPE: navy/charcoal ground, white ink; cyan = stable, amber = watch, red = critical, blue = actions. Inter only
    LAYOUT: 240px sidebar + one-row top bar; cards on a 12px rhythm; panels reflow by their own width (container queries); phone: drawer menu + bottom tabs */
-:root{color-scheme:dark;--bg:#0b1220;--side:#0d1526;--pn:#121b2d;--pn2:#18233a;--ln:#24314d;--ln2:#1c2840;--ink:#e9eef6;--mu:#9aa7bd;--mu2:#8190a8;--blue:#5b9bff;--cyan:#38c6d9;--amb:#f0b23e;--red:#ef5a5a;--vio:#b9a3ff}
+:root{color-scheme:light;--bg:#f6f8fb;--side:#ffffff;--pn:#ffffff;--pn2:#f1f5f9;--ln:#e2e8f0;--ln2:#eef2f6;--ink:#0f172a;--mu:#526077;--mu2:#64748b;--blue:#2563eb;--cyan:#0d9488;--amb:#d97706;--red:#dc2626;--vio:#7c3aed}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Inter,'Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
 button,select,input,textarea{font:inherit;color:inherit}
 a{color:var(--blue);text-underline-offset:2px}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
@@ -28,16 +28,16 @@ aside{background:var(--side);border-right:1px solid var(--ln);position:sticky;to
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--mu);flex:none}
 .s-ok .dot,.dot.s-ok{background:var(--cyan)}.s-w .dot,.dot.s-w{background:var(--amb)}.s-c .dot,.dot.s-c{background:var(--red)}
 /* top bar: always one row */
-.top{position:sticky;top:0;z-index:15;display:flex;gap:10px;align-items:center;height:60px;padding:0 max(2vw,14px);background:#0b1220f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.top{position:sticky;top:0;z-index:15;display:flex;gap:10px;align-items:center;height:60px;padding:0 max(2vw,14px);background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
 .pt{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .pt b{font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.demo{flex:none;background:#f0b23e1a;color:var(--amb);border:1px solid #f0b23e55;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.demo{flex:none;background:#d977061a;color:var(--amb);border:1px solid #d9770655;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;white-space:nowrap}
 .ctls{display:flex;gap:8px;align-items:center;flex:none}
 .ctl{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:12.5px;white-space:nowrap}
 select,input,textarea{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;min-height:36px;font-size:13.5px;max-width:100%}
 button{cursor:pointer}
 .btn{background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:6px 12px;min-height:36px;font-weight:500;font-size:13.5px;white-space:nowrap}
-.btn:hover{border-color:var(--blue)}.btn.pri{background:var(--blue);border-color:var(--blue);color:#06101f;font-weight:600}
+.btn:hover{border-color:var(--blue)}.btn.pri{background:var(--blue);border-color:var(--blue);color:#ffffff;font-weight:600}
 .btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
 .ib{display:none;width:38px;height:38px;padding:0;align-items:center;justify-content:center;gap:8px}
@@ -53,7 +53,7 @@ h1{font-size:22px;line-height:1.25;font-weight:700;margin:0;letter-spacing:-.01e
 .lede{color:var(--mu);margin:4px 0 0;max-width:90ch;font-size:13.5px}
 h2{font-size:14px;font-weight:600;margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h3.sub{font-size:13px;color:var(--mu);font-weight:600;margin:22px 0 10px}
-.pn{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:14px;container-type:inline-size}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;margin-bottom:14px;container-type:inline-size;box-shadow:0 1px 2px #0f172a0a}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:14px;align-items:start}
 .ixg.ix6{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
 td.w{min-width:210px}
@@ -61,7 +61,7 @@ td.w{min-width:210px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:14px}
 .g2>.pn,.g3>.pn{margin-bottom:0}
 /* overview summary */
-.pulse{border:1px solid var(--ln);border-radius:12px;background:var(--pn);padding:18px;margin-bottom:14px;container-type:inline-size}
+.pulse{border:1px solid var(--ln);border-radius:12px;background:var(--pn);box-shadow:0 1px 2px #0f172a0a;padding:18px;margin-bottom:14px;container-type:inline-size}
 .pulse .find{font-size:18px;font-weight:600;margin:0 0 2px}
 .p5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
 .pn5{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:11px 13px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:2px;border-top:3px solid var(--cyan)}
@@ -70,8 +70,8 @@ td.w{min-width:210px}
 .pn5 .l{font-size:12.5px;color:var(--mu)}.pn5 .v{font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap}.pn5 .v small{font-size:12.5px;color:var(--mu);font-weight:500;margin-left:3px}
 .pn5 .m{font-size:12px;color:var(--mu2)}
 .al3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.al{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;background:#ef5a5a12;border:1px solid #ef5a5a44;text-decoration:none;color:inherit}
-.al.s-w{background:#f0b23e10;border-color:#f0b23e44}.al.s-ok{background:#38c6d910;border-color:#38c6d944}
+.al{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;background:#dc262612;border:1px solid #dc262644;text-decoration:none;color:inherit}
+.al.s-w{background:#d9770610;border-color:#d9770644}.al.s-ok{background:#0d948810;border-color:#0d948844}
 .al .dot{margin-top:6px}.al b{display:block;font-weight:600;font-size:13.5px}.al small{color:var(--mu);font-size:12.5px}
 .more{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mu2)}
 @container (max-width:900px){.pn5 .v{font-size:21px}}
@@ -95,15 +95,15 @@ td.w{min-width:210px}
 .spk{width:100%;height:24px;display:block;margin-top:2px}
 .src{font-size:11px;color:var(--mu2);border-top:1px solid var(--ln2);padding-top:6px;margin-top:auto;display:flex;gap:6px;align-items:baseline;line-height:1.4}
 .src .k{flex:none;font-weight:600}
-.k-SIM{color:var(--amb)}.k-EST{color:var(--blue)}.k-FCST{color:var(--vio)}.k-PUB,.k-VER,.k-SUR,.k-OFF{color:var(--cyan)}.k-UNV{color:var(--red)}.k-MAN{color:#d6dbe4}
-.cf{font-size:11.5px;color:var(--amb);background:#f0b23e10;border-radius:6px;padding:5px 7px;line-height:1.4}
+.k-SIM{color:var(--amb)}.k-EST{color:var(--blue)}.k-FCST{color:var(--vio)}.k-PUB,.k-VER,.k-SUR,.k-OFF{color:var(--cyan)}.k-UNV{color:var(--red)}.k-MAN{color:#475569}
+.cf{font-size:11.5px;color:var(--amb);background:#d9770610;border-radius:6px;padding:5px 7px;line-height:1.4}
 .stale{font-size:11.5px;color:var(--red);line-height:1.4}
 .tg{font-size:10.5px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}
-.t-SIM{color:var(--amb);border-color:#f0b23e55}.t-EST{color:var(--blue);border-color:#5b9bff55}.t-FCST{color:var(--vio);border-color:#b9a3ff55}
-.t-PUB,.t-VER,.t-SUR,.t-OFF{color:var(--cyan);border-color:#38c6d955}.t-UNV{color:var(--red);border-color:#ef5a5a55}.t-MAN{color:#d6dbe4;border-color:#d6dbe455}
+.t-SIM{color:var(--amb);border-color:#d9770655}.t-EST{color:var(--blue);border-color:#2563eb55}.t-FCST{color:var(--vio);border-color:#7c3aed55}
+.t-PUB,.t-VER,.t-SUR,.t-OFF{color:var(--cyan);border-color:#0d948855}.t-UNV{color:var(--red);border-color:#dc262655}.t-MAN{color:#475569;border-color:#47556955}
 /* charts */
 .fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.gl{stroke:#1f2b44}.ax{fill:#8190a8;font-size:11px}
+.gl{stroke:#eef2f6}.ax{fill:#64748b;font-size:11px}
 .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--mu);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.lg b{color:var(--ink);margin-left:4px}
 .bars{display:grid;gap:8px}
 .br{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(4em,auto);gap:10px;align-items:center;font-size:13px}
@@ -119,7 +119,7 @@ th{text-align:left;color:var(--mu);font-weight:500;font-size:12px;border-bottom:
 td{border-bottom:1px solid var(--ln2);padding:8px;vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}
 td small{color:var(--mu2)}
-tr.cl{cursor:pointer}tr.cl:hover td{background:var(--pn2)}tr.sel td{background:#5b9bff18}
+tr.cl{cursor:pointer}tr.cl:hover td{background:var(--pn2)}tr.sel td{background:#2563eb18}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
 .pill.s-ok{color:var(--cyan)}.pill.s-w{color:var(--amb)}.pill.s-c{color:var(--red)}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -137,24 +137,24 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:var(--pn2)}tr.sel td{background:#
 .tmap{display:grid;gap:6px}
 .tile{border:1px solid var(--ln);border-radius:8px;padding:7px;text-align:left;background:var(--pn2);min-height:54px;display:flex;flex-direction:column;justify-content:space-between}
 .tile span{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile b{font-size:13.5px;line-height:1.25}
-.tile.s-ok{background:#38c6d91c;border-color:#38c6d955}.tile.s-w{background:#f0b23e1f;border-color:#f0b23e66}.tile.s-c{background:#ef5a5a26;border-color:#ef5a5a88}
+.tile.s-ok{background:#0d94881c;border-color:#0d948855}.tile.s-w{background:#d977061f;border-color:#d9770666}.tile.s-c{background:#dc262626;border-color:#dc262688}
 .tile.on{outline:2px solid var(--blue)}
 .map{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .map svg{width:100%;height:auto;max-height:560px;display:block}
-.map path.d{fill:#1d2a44;stroke:#0b1220;stroke-width:.8;cursor:pointer}
-.map path.d.s-ok{fill:#2a8e9c}.map path.d.s-w{fill:#b9862f}.map path.d.s-c{fill:#c44646}
-.map path.d:hover,.map path.d.on{stroke:#fff;stroke-width:2}
-.map path.dv{fill:none;stroke:#e9eef6;stroke-width:1.3;opacity:.45;pointer-events:none}
+.map path.d{fill:#e2e8f0;stroke:#ffffff;stroke-width:.8;cursor:pointer}
+.map path.d.s-ok{fill:#3fb8a4}.map path.d.s-w{fill:#f2b54a}.map path.d.s-c{fill:#e25c5c}
+.map path.d:hover,.map path.d.on{stroke:#0f172a;stroke-width:2}
+.map path.dv{fill:none;stroke:#334155;stroke-width:1.2;opacity:.5;pointer-events:none}
 .map .tip{font-size:13px;background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
 .map .tip b{display:block;font-size:14.5px}
 .mlg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mu);margin-top:12px}.mlg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .mh{font-size:12.5px;color:var(--mu);margin:14px 0 8px;font-weight:600}
 @container (max-width:620px){.map{grid-template-columns:1fr}.map svg{max-height:440px;max-width:420px;margin:0 auto}}
 .note{font-size:12px;color:var(--mu2);margin:8px 0 0}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.seg button{border:1px solid var(--ln);background:var(--pn2);border-radius:999px;padding:3px 12px;min-height:32px;font-size:13px}.seg button.on{background:var(--blue);color:#06101f;border-color:var(--blue);font-weight:600}
-.lock{border:1px dashed #ef5a5a77;border-radius:12px;padding:28px;text-align:center;background:#ef5a5a0d}
-.banner{border:1px solid #ef5a5a44;background:#ef5a5a10;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
-.banner.info{border-color:#5b9bff44;background:#5b9bff10}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.seg button{border:1px solid var(--ln);background:var(--pn2);border-radius:999px;padding:3px 12px;min-height:32px;font-size:13px}.seg button.on{background:var(--blue);color:#ffffff;border-color:var(--blue);font-weight:600}
+.lock{border:1px dashed #dc262677;border-radius:12px;padding:28px;text-align:center;background:#dc26260d}
+.banner{border:1px solid #dc262644;background:#dc262610;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.banner.info{border-color:#2563eb44;background:#2563eb10}
 .prog{height:6px;background:var(--pn2);border-radius:4px;overflow:hidden;min-width:70px;margin-bottom:2px}.prog i{display:block;height:100%;background:var(--cyan)}
 .chat{display:grid;gap:12px;margin-bottom:12px}
 .msg{padding:12px 14px;border-radius:12px;max-width:90ch;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -165,7 +165,7 @@ tr.cl{cursor:pointer}tr.cl:hover td{background:var(--pn2)}tr.sel td{background:#
 .ask{display:flex;gap:8px;align-items:flex-end}.ask textarea{flex:1;min-height:46px;resize:vertical;font-size:16px}
 .drawer{position:fixed;inset:0 0 0 auto;width:min(560px,100%);background:var(--side);border-left:1px solid var(--ln);z-index:40;padding:18px;overflow-y:auto;transform:translateX(100%);transition:transform .2s}
 .drawer.open{transform:none;visibility:visible}.drawer:not(.open){visibility:hidden}
-.modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;place-items:center;padding:16px}.modal.open{display:grid}
+.modal{position:fixed;inset:0;background:#0f172a66;z-index:50;display:none;place-items:center;padding:16px}.modal.open{display:grid}
 .modal .box{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:22px;width:min(420px,100%)}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--mu)}
 form.mr{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
@@ -176,9 +176,9 @@ form.mr{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(10
 footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
 /* settings dropdown, toast, tour */
 .ctlwrap{position:relative;flex:none}
-.toast{position:fixed;right:16px;bottom:16px;z-index:45;width:min(400px,calc(100% - 32px));background:var(--pn2);border:1px solid var(--blue);border-radius:12px;padding:14px;box-shadow:0 12px 40px #0008;display:none}
+.toast{position:fixed;right:16px;bottom:16px;z-index:45;width:min(400px,calc(100% - 32px));background:var(--pn2);border:1px solid var(--blue);border-radius:12px;padding:14px;box-shadow:0 12px 40px #0f172a26;display:none}
 .toast.open{display:block}.toast h4{margin:0 0 6px;font-size:13.5px}.toast ul{margin:0;padding-left:1.1em;font-size:13px;color:var(--mu)}.toast .sm2{display:none;font-size:13px;color:var(--mu);margin:0}
-.tour{position:fixed;right:20px;bottom:20px;z-index:46;width:min(380px,calc(100% - 24px));background:var(--pn2);border:1px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 16px 50px #000a;display:none}
+.tour{position:fixed;right:20px;bottom:20px;z-index:46;width:min(380px,calc(100% - 24px));background:var(--pn2);border:1px solid var(--blue);border-radius:12px;padding:14px 16px;box-shadow:0 16px 50px #0f172a26;display:none}
 .tour.open{display:block}.tour h4{margin:2px 0 6px;font-size:15px}.tour p{margin:0 0 12px;font-size:13.5px;color:var(--mu)}
 .tour .row{display:flex;gap:8px;align-items:center}.tour .row .sp{flex:1}.tour small{color:var(--mu2);font-size:12px}
 .hl{outline:2px solid var(--amb)!important;outline-offset:3px}
@@ -186,7 +186,7 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
 /* narrower desktop: controls move into a dropdown */
 @media(max-width:1500px){
  .ib.cg{display:inline-flex}
- .ctls{display:none;position:absolute;right:0;top:46px;width:300px;flex-direction:column;align-items:stretch;gap:10px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;box-shadow:0 16px 40px #0009}
+ .ctls{display:none;position:absolute;right:0;top:46px;width:300px;flex-direction:column;align-items:stretch;gap:10px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;box-shadow:0 16px 40px #0f172a26}
  .top.open .ctls{display:flex}
  .ctl{flex-direction:column;align-items:stretch;gap:3px}
  .ctls .btn{width:100%}
@@ -194,12 +194,12 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
 @media(max-width:900px){
  .app{grid-template-columns:1fr}
  aside{position:fixed;inset:0 auto 0 0;width:min(290px,86vw);z-index:42;transform:translateX(-102%);transition:transform .2s;height:100%}
- aside.open{transform:none;box-shadow:0 0 60px #000c}
+ aside.open{transform:none;box-shadow:0 0 60px #0f172a26}
  .scrim.open{display:block;position:fixed;inset:0;background:#0009;z-index:41}
  .ib.mn{display:inline-flex}
  .top{height:56px;padding:0 10px}
  main{padding:14px 12px 92px}
- .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0d1526f7;border-top:1px solid var(--ln);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fffffff7;border-top:1px solid var(--ln);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
  .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--mu);text-decoration:none;background:none;border:0;padding:4px 0;min-height:48px;justify-content:center}
  .tabs .on{color:var(--ink)}.tabs svg{width:22px;height:22px}.tabs .on svg{stroke:var(--blue)}
  .toast{bottom:80px;padding:10px 12px}.toast ul{display:none}.toast .sm2{display:block}
@@ -216,13 +216,31 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
  .pn5 .v{font-size:21px}
 }
 @media(max-width:380px){.demo{display:none}}
+.langb{flex:none;font-weight:600;min-width:74px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:12px}
+.gauge{border:1px solid var(--ln);border-radius:12px;padding:10px 10px 12px;background:linear-gradient(#fff,#f8fafc);display:flex;flex-direction:column;align-items:center;text-align:center}
+.gauge svg{width:100%;max-width:210px;height:auto;display:block}
+.gl2{font-size:12.5px;color:var(--mu);font-weight:600;line-height:1.3;min-height:2.6em;display:flex;align-items:center}
+.gf{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:-4px}.gs{font-size:11.5px;color:var(--mu2);margin-top:4px}
+.gt{font-size:10px;fill:#475569;font-weight:500}.gv{font-size:23px;font-weight:700;fill:#0f172a}.gu{font-size:11px;fill:#64748b;font-weight:500}
+.ndl{transform-origin:100px 100px;transform:rotate(var(--a));animation:sweep 1.1s cubic-bezier(.2,.8,.3,1)}
+@keyframes sweep{from{transform:rotate(-120deg)}}
+.dn{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:16px;align-items:center}
+.dn svg{width:100%;height:auto;display:block}.dv1{font-size:15px;font-weight:700;fill:#0f172a}.dv2{font-size:8.5px;fill:#64748b}
+.dl2{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.dl2 li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 8px;align-items:center}.dl2 i{width:10px;height:10px;border-radius:3px}.dl2 b{font-weight:600}.dl2 small{grid-column:2/-1;color:var(--mu2);font-size:11.5px;margin-top:-4px}
+.bvt{font-weight:600;fill:#334155}
+@container (max-width:380px){.dn{grid-template-columns:1fr}.dn svg{max-width:170px;margin:0 auto}}
+@media(max-width:600px){.gg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gauge{padding:8px 6px 10px}.gv{font-size:26px}.gl2{font-size:11.5px}.langb{min-width:0;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.ndl{animation:none}}
+
 @media(prefers-reduced-motion:reduce){.drawer,aside{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <div class="app">
 <aside id="side">
-  <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#5b9bff" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#38c6d9" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#e9eef6"/></svg><div><b>National Command</b><small id="bsub">Office of the Prime Minister</small></div></div>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#2563eb" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#0f172a"/></svg><div><b>National Command</b><small id="bsub">Office of the Prime Minister</small></div></div>
   <nav id="nav" aria-label="Sections"></nav>
   <div class="by">Built by <span class="wm">Mindnetik</span><br>AI decision-support systems</div>
 </aside>
@@ -231,6 +249,7 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
   <div class="top" id="top">
     <button class="btn ib mn" data-act="opennav" aria-label="Open sections menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="pt"><b id="ptitle">Executive Overview</b><span class="demo" id="demo">Demo data</span></div>
+    <button class="btn langb" id="langb" data-act="lang" data-nt lang="bn">বাংলা</button>
     <div class="ctlwrap">
       <button class="btn ib cg" data-act="ctls" aria-label="Country, role, tour and audit" aria-expanded="false"><span class="cgl" id="cgl"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       <div class="ctls">
@@ -251,555 +270,10 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
 <div class="toast" id="toast" role="status"></div>
 <div class="tour" id="tourc" role="dialog" aria-label="Guided tour"></div>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=(v,d=1)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-let _s=1;
-const R=()=>{_s|=0;_s=_s+0x6D2B79F5|0;let t=Math.imul(_s^_s>>>15,1|_s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const seed=str=>{_s=[...str].reduce((a,ch)=>Math.imul(a,31)+ch.charCodeAt(0)|0,7)};
-const rr=(a,b)=>a+R()*(b-a), ri=(a,b)=>Math.floor(rr(a,b+1)), pick=a=>a[Math.floor(R()*a.length)];
-const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-function walk(base,vol,n){const w=[0];for(let i=1;i<n;i++)w.push(w[i-1]+(R()-.5));const e=w[n-1];return w.map(x=>base*(1+(x-e)*vol))}
-const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const TODAY=new Date();
-const mL=Array.from({length:12},(_,i)=>MN[new Date(TODAY.getFullYear(),TODAY.getMonth()-11+i,1).getMonth()]);
-const dL=Array.from({length:30},(_,i)=>{const d=new Date(TODAY);d.setDate(d.getDate()-29+i);return d.getDate()+' '+MN[d.getMonth()]});
-const ahead=days=>{const d=new Date(TODAY);d.setDate(d.getDate()+days);return d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear()};
-const monthAhead=m=>{const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+m,1);return MN[d.getMonth()]+' '+d.getFullYear()};
-
-/* ---------- Bangladesh: published figures (collected 3 Dec 2026 from official releases, as reported) ---------- */
-const BD_DISTRICTS=[["Bagerhat","Khulna"],["Bandarban","Chattogram"],["Barguna","Barishal"],["Barishal","Barishal"],["Bhola","Barishal"],["Bogura","Rajshahi"],["Brahmanbaria","Chattogram"],["Chandpur","Chattogram"],["Chattogram","Chattogram"],["Chuadanga","Khulna"],["Cox's Bazar","Chattogram"],["Cumilla","Chattogram"],["Dhaka","Dhaka"],["Dinajpur","Rangpur"],["Faridpur","Dhaka"],["Feni","Chattogram"],["Gaibandha","Rangpur"],["Gazipur","Dhaka"],["Gopalganj","Dhaka"],["Habiganj","Sylhet"],["Jamalpur","Mymensingh"],["Jashore","Khulna"],["Jhalokati","Barishal"],["Jhenaidah","Khulna"],["Joypurhat","Rajshahi"],["Khagrachari","Chattogram"],["Khulna","Khulna"],["Kishoreganj","Dhaka"],["Kurigram","Rangpur"],["Kushtia","Khulna"],["Lakshmipur","Chattogram"],["Lalmonirhat","Rangpur"],["Madaripur","Dhaka"],["Magura","Khulna"],["Manikganj","Dhaka"],["Maulvibazar","Sylhet"],["Meherpur","Khulna"],["Munshiganj","Dhaka"],["Mymensingh","Mymensingh"],["Naogaon","Rajshahi"],["Narail","Khulna"],["Narayanganj","Dhaka"],["Narsingdi","Dhaka"],["Natore","Rajshahi"],["Chapai Nawabganj","Rajshahi"],["Netrokona","Mymensingh"],["Nilphamari","Rangpur"],["Noakhali","Chattogram"],["Pabna","Rajshahi"],["Panchagarh","Rangpur"],["Patuakhali","Barishal"],["Pirojpur","Barishal"],["Rajbari","Dhaka"],["Rajshahi","Rajshahi"],["Rangamati","Chattogram"],["Rangpur","Rangpur"],["Satkhira","Khulna"],["Shariatpur","Dhaka"],["Sherpur","Mymensingh"],["Sirajgonj","Rajshahi"],["Sunamganj","Sylhet"],["Sylhet","Sylhet"],["Tangail","Dhaka"],["Thakurgaon","Rangpur"]];
-const PUBK={
- pop:{label:'Total population',val:174.8,unit:' m',src:'Derived: BBS FY26 GDP ÷ per-capita GDP',as:'FY26',kind:'EST',good:'none'},
- gdp:{label:'GDP (nominal, FY26)',val:501,unit:' bn USD',d:0,src:'BBS provisional estimate',as:'10 Jun 2026',sub:'Per capita income $3,020',hist:[['FY25',456],['FY26',501]]},
- gr:{label:'Real GDP growth (FY26)',val:4.14,unit:'%',d:2,src:'BBS provisional estimate',as:'10 Jun 2026',hist:[['FY25',3.49],['FY26',4.14]],conflict:'A later BBS quarterly release was reported at 3.68% for FY26 (UNB).'},
- inf:{label:'Inflation (CPI, year on year)',val:8.27,unit:'%',d:2,good:'down',src:'BBS consumer price index',as:'Oct 2026, released 9 Nov',hist:[['Nov 25',8.29],['Dec',8.49],['Jan 26',8.58],['Feb',9.13],['Mar',8.71],['Apr',9.04],['May',9.42],['Jun',9.16],['Jul',8.32],['Aug',8.26],['Sep',8.34],['Oct',8.27]],conflict:'May 2026 reported as 9.42% (BSS, UNB) and 9.24% (Trading Economics).'},
- finf:{label:'Food inflation',val:6.40,unit:'%',d:2,good:'down',src:'BBS consumer price index',as:'Oct 2026 — 54-month low',hist:[['Nov 25',7.36],['Dec',7.71],['Jan 26',null],['Feb',null],['Mar',null],['Apr',null],['May',null],['Jun',8.60],['Jul',7.16],['Aug',7.02],['Sep',7.22],['Oct',6.40]],conflict:'July 2026 reported as 7.16% (TBS, BSS) and 8.16% (bdnews24). Jan–May not collected for this demo.'},
- nfinf:{label:'Non-food inflation',val:9.48,unit:'%',d:2,good:'down',src:'BBS consumer price index',as:'Oct 2026',hist:[['Jun 26',9.61],['Jul',9.28],['Aug',9.32],['Sep',8.94],['Oct',9.48]],conflict:'October reported as 9.48% (BSS) and 9.89% (Daily Sun).'},
- wage:{label:'Wage growth',val:7.63,unit:'%',d:2,src:'BBS wage rate index',as:'Oct 2026',hist:[['Jun 26',8.18],['Jul',8.22],['Aug',null],['Sep',7.9],['Oct',7.63]],sub:'Below inflation for 57 straight months'},
- res:{label:'FX reserves (BPM6, usable)',val:29.99,unit:' bn USD',d:2,src:'Bangladesh Bank',as:'5 Nov 2026',sub:'Gross reserves 34.85 bn USD',hist:[['Nov 25',27.58],['Dec',null],['Jan 26',null],['Feb',null],['Mar',null],['Apr',null],['May',null],['Jun',31],['Jul',null],['Aug',32.31],['Sep',null],['Oct',null],['Nov',29.99]],conflict:'The PM told Parliament reserves were 36.35 bn USD on 19 Oct — a gross figure, not BPM6.'},
- fxr:{label:'Exchange rate (BDT per USD, interbank)',val:122.75,unit:'',d:2,good:'none',src:'Bangladesh Bank, cited by CPD',as:'4 Jun 2026',stale:'Latest figure collected is from June — connect the daily Bangladesh Bank feed'},
- rate:{label:'Policy (repo) rate',val:9.5,unit:'%',d:2,good:'none',src:'Bangladesh Bank MPC',as:'since 2 Aug 2026; held in Oct–Dec statement',hist:[['Jul 26',10],['Aug 26',9.5]]},
- npl:{label:'Bank non-performing loans',val:32.78,unit:'% of loans',d:2,good:'down',src:'Bangladesh Bank MPS',as:'Jun 2026',hist:[['Dec 25',30.6],['Jun 26',32.78]]},
- un:{label:'Unemployment rate',val:3.66,unit:'%',d:2,good:'down',src:'BBS Labour Force Survey',as:'2024',stale:'No labour force survey since 2024'},
- rev:{label:'NBR revenue (Jul–Oct FY27)',val:1.28,unit:' tn BDT',d:2,src:'NBR provisional figures',as:'Jul–Oct FY27',sub:'Target about Tk 1.78 tn; shortfall above Tk 50,000 crore'},
- tax:{label:'NBR collection vs target',val:72,unit:'%',d:0,src:'NBR provisional figures',as:'Jul–Oct FY27'},
- exp:{label:'FY27 budget (total outlay)',val:9.38,unit:' tn BDT',d:2,good:'none',src:'Finance Division',as:'11 Jun 2026',sub:'ADP Tk 3.00 tn · interest Tk 1.27 tn'},
- def:{label:'Fiscal deficit (FY27 budget)',val:3.6,unit:'% GDP',good:'down',src:'Finance Division',as:'Budget target',kind:'FCST',sub:'Tk 2.43 tn'},
- ex:{label:'Exports (Jul–Oct FY27)',val:17.04,unit:' bn USD',d:2,src:'EPB / Bangladesh Bank',as:'Oct 2026',sub:'+5.9% year on year'},
- im:{label:'Imports (single month)',val:8.44,unit:' bn USD',d:2,good:'down',src:'Bangladesh Bank',as:'Sep 2026'},
- rem:{label:'Remittances (1 Jul–25 Nov)',val:14.04,unit:' bn USD',d:2,src:'Bangladesh Bank',as:'25 Nov 2026',sub:'+11.5% year on year · monthly inflow shown',hist:[['Jul',2.86],['Aug',2.97],['Sep',2.77],['Oct',2.87]],histOnly:true},
- gen:{label:'Record peak generation',val:17.2,unit:' GW',src:'Power Grid Bangladesh',as:'20 May 2026',sub:'Installed 29.6 GW · record load-shedding 3.76 GW (Aug)'}
-};
-const BD_BUDGET={tot:9.38,revT:6.95,nbrT:6.04,adp:3.0,int:1.27,ssn:1.44,collected:1.28};
-const BD_EVENTS=[
- {s:'s-w',k:'PUB',cat:'Economy',t:'BBS: inflation 8.27% in October; food inflation at a 54-month low of 6.40%, non-food at a 41-month high'},
- {s:'s-c',k:'PUB',cat:'Revenue',t:'NBR shortfall above Tk 50,000 crore for July–October against target'},
- {s:'s-ok',k:'PUB',cat:'External',t:'Remittances reach 14.04 bn USD for 1 July–25 November, up 11.5%'},
- {s:'s-w',k:'PUB',cat:'External',t:'Usable (BPM6) reserves at 29.99 bn USD after 1.64 bn USD Asian Clearing Union payment'},
- {s:'s-ok',k:'PUB',cat:'Trade',t:'Exports 17.04 bn USD in July–October, up 5.9%'}
-];
-
-/* ---------- Country configuration (India, Pakistan: illustrative simulated baselines) ---------- */
-const C={
-BD:{name:'Bangladesh',cur:'BDT',pop:174.8,gdp:501,gr:4.14,inf:8.27,finf:6.4,res:29.99,debt:39.5,un:3.66,rev:1.28,exp:9.38,def:3.6,gen:10.4,dem:11.1,ex:51,im:101,fxr:122.75,rate:9.5,mkt:['DSEX index',5180],lit:77,pov:18.7,impM:8.44,
- bureau:'BBS',cb:'Bangladesh Bank',revA:'NBR',grid:'PGCB',trade:'EPB',tz:'Asia/Dhaka',prov:'District',
- partners:[['India','Trade, connectivity, water sharing'],['China','Infrastructure finance'],['United States','Trade and labour standards'],['European Union','Post-LDC trade preferences'],['Japan','Development assistance, industrial zones'],['Myanmar','Rohingya repatriation'],['Saudi Arabia','Labour migration, energy'],['United Kingdom','Trade and development']],
- staples:['Rice (coarse)','Wheat flour','Lentils','Soybean oil','Onion']},
-IN:{name:'India',cur:'INR',pop:1463.9,gdp:4190,gr:6.8,inf:2.4,finf:1.6,res:690,debt:81,un:5.1,rev:34.2,exp:50.6,def:4.4,gen:242,dem:250,ex:825,im:915,fxr:88.4,rate:5.5,mkt:['NIFTY 50',25900],lit:78,pov:11.3,
- bureau:'MoSPI',cb:'Reserve Bank of India',revA:'CBDT / CBIC',grid:'Grid-India',trade:'DGCI&S',tz:'Asia/Kolkata',prov:'State',
- regions:[['Jammu & Kashmir',1,0],['Punjab',1,1],['Delhi',2,1],['Rajasthan',1,2],['Uttar Pradesh',2,2],['Bihar',3,2],['Assam',5,2],['Gujarat',0,3],['Madhya Pradesh',1,3],['Chhattisgarh',2,3],['Jharkhand',3,3],['West Bengal',4,3],['Maharashtra',1,4],['Telangana',2,4],['Odisha',3,4],['Karnataka',1,5],['Andhra Pradesh',2,5],['Kerala',1,6],['Tamil Nadu',2,6]],
- partners:[['United States','Trade agreement talks, technology'],['China','Border management, trade balance'],['Russia','Energy and defence supply'],['European Union','Free trade agreement'],['Japan','High-speed rail, semiconductors'],['United Arab Emirates','Trade and energy'],['Bangladesh','Connectivity and trade'],['Pakistan','Security watch']],
- staples:['Rice','Wheat (atta)','Tur dal','Mustard oil','Onion']},
-PK:{name:'Pakistan',cur:'PKR',pop:252.4,gdp:410,gr:3.0,inf:4.5,finf:3.8,res:14.5,debt:70,un:7.0,rev:17.8,exp:24.6,def:5.9,gen:23.5,dem:27.0,ex:32.1,im:58.4,fxr:281,rate:11.0,mkt:['KSE-100 index',158000],lit:61,pov:25.3,
- bureau:'PBS',cb:'State Bank of Pakistan',revA:'FBR',grid:'NTDC',trade:'PBS / SBP',tz:'Asia/Karachi',prov:'Province',
- regions:[['Gilgit-Baltistan',2,0],['Khyber Pakhtunkhwa',1,1],['Islamabad (ICT)',2,1],['Azad Kashmir',3,1],['Punjab',2,2],['Balochistan',0,2],['Sindh',1,3]],
- partners:[['China','Economic corridor projects'],['United States','Trade and investment'],['Saudi Arabia','Deposits and energy'],['United Arab Emirates','Investment and remittances'],['IMF','Programme reviews'],['Afghanistan','Border and transit trade'],['Iran','Energy and border'],['United Kingdom','Trade and diaspora']],
- staples:['Wheat flour','Rice (basmati)','Sugar','Cooking oil','Pulses']}
-};
-const COASTAL=["Cox's Bazar",'Bhola','Patuakhali','Barguna','Satkhira','Khulna','Bagerhat','Noakhali','Lakshmipur','Pirojpur','Chattogram'];
-const RIVERINE=['Sunamganj','Sylhet','Kurigram','Gaibandha','Jamalpur','Sirajgonj','Netrokona','Lalmonirhat','Feni','Maulvibazar','Habiganj'];
-
-const MINS=[
- ['Finance',['Hold the fiscal deficit to target','Widen the tax base'],[['Tax revenue vs target','%',100],['Budget release on time','%',95]]],
- ['Home Affairs',['Improve police response times','Reduce case backlog in investigation'],[['Calls answered < 15 min','%',85],['Investigations closed','%',70]]],
- ['Health',['Cut maternal mortality','Stock essential medicines in every upazila'],[['Essential medicines in stock','%',95],['Facility deliveries','%',75]]],
- ['Education',['Lift primary completion','Close teacher vacancies'],[['Teacher posts filled','%',95],['Primary attendance','%',90]]],
- ['Power & Energy',['Close the peak power gap','Raise renewable share'],[['Peak demand met','%',100],['Renewables in generation','%',15]]],
- ['Agriculture',['Protect yields from climate shocks','Fertiliser on time'],[['Fertiliser delivered on schedule','%',95],['Irrigated area','%',60]]],
- ['Food',['Keep strategic grain reserves above target','Stabilise staple prices'],[['Grain reserve vs target','%',100],['Fair-price outlets active','%',90]]],
- ['Road Transport & Bridges',['Deliver priority corridors','Cut road deaths'],[['Projects on schedule','%',80],['Road deaths vs last year','%',90]]],
- ['Railways',['Raise on-time running','Double key trunk lines'],[['Trains on time','%',85],['Track doubling milestones met','%',80]]],
- ['Water Resources',['Repair embankments before monsoon','Expand flood forecasting'],[['Embankment repairs done','%',100],['Forecast lead time (days)','d',5]]],
- ['Commerce',['Grow and diversify exports','Ease trade logistics'],[['Export growth vs target','%',100],['Port dwell time target met','%',85]]],
- ['Foreign Affairs',['Secure investment pledges','Expand labour market access'],[['Agreements concluded vs plan','%',100],['Consular requests on time','%',90]]],
- ['Disaster Management',['Reach shelters within 6 hours','Pre-position relief stocks'],[['Relief stock vs norm','%',100],['Shelters ready','%',95]]],
- ['Local Government',['Safe water to every household','Faster grievance redress'],[['Water points functional','%',92],['Grievances closed < 30 days','%',80]]],
- ['ICT & Telecom',['Connect rural unions with fibre','Digitise citizen services'],[['Fibre sites live vs plan','%',100],['Services fully online','%',70]]],
- ['Planning',['Speed project approvals','Monitor development budget'],[['Approvals within 60 days','%',85],['Development budget used vs plan','%',100]]]
-];
-const PROJT=[['Road Transport & Bridges','{r} Expressway Section','Roads & highways'],['Road Transport & Bridges','{r} River Bridge','Bridges'],['Railways','{r}–{r2} Rail Doubling','Railways'],['Planning','{r} Airport Terminal Expansion','Airports'],['Commerce','{r} Deep-water Berth','Seaports'],['Power & Energy','{r} Combined-cycle Power Plant','Power plants'],['Power & Energy','{r} Grid Substation Upgrade','Electricity distribution'],['Local Government','{r} Water Treatment Plant','Water supply'],['Local Government','{r} Sewerage Network','Sanitation'],['ICT & Telecom','{r} Rural Fibre Backbone','Telecommunications'],['Road Transport & Bridges','{r} Bus Rapid Transit','Public transport'],['Planning','{r} Affordable Housing Phase 1','Housing'],['Health','{r} Regional Hospital Expansion','Health facilities'],['Education','{r} Technical College Campus','Education facilities'],['Water Resources','{r} Flood Embankment','Flood protection'],['Power & Energy','{r} Solar Park','Power plants'],['Railways','{r} Freight Terminal','Railways'],['Road Transport & Bridges','{r} Ring Road','Roads & highways']];
-const REASONS=['Land acquisition pending','Contractor cash-flow problems','Design revision','Monsoon work stoppage','Imported equipment delayed','Utility relocation','Court case on site','Late fund release'];
-const SECTORS=['Roads & highways','Bridges','Railways','Airports','Seaports','Power plants','Electricity distribution','Water supply','Sanitation','Telecommunications','Public transport','Housing'];
-
-/* ---------- State ---------- */
-const S={c:'BD',role:'pm',route:'overview',audit:[],manual:[],min:0,reg:'All',pstat:'All',envm:'flood',busy:false,chat:[],tour:-1};
-const ROLES={pm:{n:'Prime Minister',lvl:3},cs:{n:'Cabinet Secretary',lvl:2},an:{n:'Ministry analyst',lvl:1}};
-let D,MAP=null;
-const tsStr=(m=0)=>new Intl.DateTimeFormat('en-GB',{timeZone:C[S.c].tz,hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'}).format(new Date(Date.now()-m*60000));
-function K(label,val,unit,o={}){const vol=o.vol??.01;const m=walk(val,vol,30),y=walk(val,vol*3,12);return{label,val,unit,d:o.d??1,good:o.good||'up',m,y,prev:m[28],src:o.src||'',kind:o.kind||'SIM',ts:tsStr(o.age??ri(5,240)),sub:o.sub||''}}
-const st=(v,a,b,hi=true)=>hi?(v>=a?'s-ok':v>=b?'s-w':'s-c'):(v<=a?'s-ok':v<=b?'s-w':'s-c');
-const SW={'s-ok':'Stable','s-w':'Watch','s-c':'Critical'};
-const isBD=()=>S.c==='BD';
-
-function build(){
- const c=C[S.c];seed(S.c+TODAY.getDate());
- const d={c,rip:[],imp:{res:0,finf:0,def:0},flags:{}};
- const regs=isBD()?BD_DISTRICTS.map(([n,dv])=>({n,dv})):c.regions.map(([n,x,y])=>({n,x,y}));
- d.reg=regs.map(r=>({...r,stab:rr(48,88),occ:rr(64,108),ed:rr(55,118),doc:rr(3,14),stock:rr(2,19),lit:Math.min(99,rr(c.lit-14,c.lit+10)),drop:rr(5,22),att:rr(78,95),tchr:rr(3,24),crime:rr(60,260),flood:rr(8,70),air:rr(45,240),drought:rr(5,85),cyc:rr(0,40),sent:rr(32,74),outage:rr(.4,6.5),comp:ri(isBD()?120:800,isBD()?1500:9500),imr:rr(14,38)}));
- if(isBD())d.reg.forEach(r=>{if(COASTAL.includes(r.n)){r.cyc=rr(55,95);r.flood=rr(45,85)}if(RIVERINE.includes(r.n))r.flood=rr(60,96);if(['Dhaka','Narayanganj','Gazipur'].includes(r.n))r.air=rr(180,260);if(['Rajshahi','Chapai Nawabganj','Naogaon','Natore'].includes(r.n))r.drought=rr(60,90)});
- d.reg.forEach(r=>r.hraw=r.occ*.35+r.ed*.2+(15-r.doc)*2.5+r.stock*1.6+r.imr*.6);{const lo=Math.min(...d.reg.map(r=>r.hraw)),hi=Math.max(...d.reg.map(r=>r.hraw));d.reg.forEach(r=>r.hneed=Math.round(20+(r.hraw-lo)/(hi-lo||1)*75))}
- const I=[['National Stability Index','national stability'],['Economic Health Index','economic health'],['Public Satisfaction Index','public satisfaction'],['National Security Status','national security'],['Government Performance Index','government performance'],['Infrastructure Health','infrastructure health'],['Public Health Status','public health'],['Food and Energy Security','food and energy security'],['International Relations Status','international relations'],['Active National Emergencies','emergency response']];
- d.idx=I.map(([n,short])=>({n,short,v:rr(56,84),ch:rr(-2.6,2.6)}));
- d.idx[7].v=rr(50,58);d.idx[1].v=isBD()?rr(55,62):d.idx[1].v;d.idx[4].v=Math.min(d.idx[4].v,rr(55,64));
- const cu=c.cur;
- d.k={
-  pop:K('Total population',c.pop,' m',{vol:.0002,good:'none',src:c.bureau+' projection',kind:'EST'}),
-  gdp:K('GDP (nominal, annualised)',c.gdp,' bn USD',{d:0,vol:.004,src:c.bureau,kind:'EST',sub:'Growth '+nf(c.gr,1)+'% y/y'}),
-  gr:K('Real GDP growth',c.gr,'%',{vol:.04,src:c.bureau+' quarterly accounts',kind:'EST'}),
-  inf:K('Inflation (CPI, y/y)',c.inf,'%',{good:'down',vol:.03,src:c.bureau+' CPI'}),
-  res:K('Foreign exchange reserves',c.res,' bn USD',{vol:.02,src:c.cb}),
-  debt:K('Public debt',c.debt,'% GDP',{good:'down',vol:.004,src:'Ministry of Finance'}),
-  un:K('Unemployment rate',c.un,'%',{good:'down',vol:.03,src:c.bureau+' labour force survey',kind:'EST'}),
-  rev:K('Govt revenue (fiscal year to date)',c.rev,' tn '+cu,{d:2,vol:.012,src:c.revA+' / Finance'}),
-  exp:K('Govt expenditure (fiscal year to date)',c.exp,' tn '+cu,{d:2,good:'none',vol:.012,src:'Accountant General'}),
-  def:K('Fiscal deficit (projected)',c.def,'% GDP',{good:'down',vol:.02,src:'Ministry of Finance',kind:'FCST'}),
-  gen:K('Peak electricity generation',c.gen,' GW',{vol:.03,src:c.grid,sub:'Demand '+nf(c.dem,1)+' GW'}),
-  short:K('Peak power shortfall (today)',c.dem-c.gen,' GW',{good:'down',vol:.08,src:c.grid+' live feed',sub:'Demand '+nf(c.dem,1)+' GW · supply '+nf(c.gen,1)+' GW'}),
-  ex:K('Exports (12-month)',c.ex,' bn USD',{vol:.012,src:c.trade}),
-  im:K('Imports (12-month)',c.im,' bn USD',{good:'down',vol:.012,src:c.trade}),
-  finf:K('Food inflation (y/y)',c.finf,'%',{good:'down',vol:.04,src:c.bureau+' CPI'}),
-  fxr:K('Exchange rate ('+cu+' per USD)',c.fxr,'',{good:'down',vol:.004,src:c.cb}),
-  rate:K('Policy interest rate',c.rate,'%',{good:'none',vol:0,src:c.cb}),
-  tax:K('Tax collection vs target (FYTD)',rr(84,97),'%',{vol:.01,src:c.revA}),
-  fdi:K('Net FDI inflows (12-month)',c.gdp*rr(.004,.012),' bn USD',{vol:.03,src:c.cb}),
-  ipi:K('Industrial production growth',rr(1,7),'%',{vol:.08,src:c.bureau+' IPI',kind:'EST'}),
-  sme:K('SME credit growth (y/y)',rr(4,12),'%',{vol:.05,src:c.cb}),
-  npl:K('Bank non-performing loans',rr(3,8),'%',{good:'down',vol:.02,src:c.cb}),
-  pov:K('Poverty rate (latest survey)',c.pov,'%',{good:'down',vol:.002,src:c.bureau+' household survey',kind:'EST',age:60*24*90}),
-  mkt:K(c.mkt[0],c.mkt[1],'',{d:0,vol:.015,src:'Stock exchange'})
- };
- if(isBD())for(const[id,p]of Object.entries(PUBK))d.k[id]={d:1,good:'up',kind:'PUB',...p,pub:true};
- d.ser={inf:walk(c.inf,.04,12),finf:walk(c.finf,.05,12),res:walk(c.res,.03,12),ex:walk(c.ex/12,.05,12),im:walk(c.im/12,.05,12),mkt:d.k.mkt.m,gen:walk(c.gen,.02,30),dem:walk(c.dem,.018,30)};
- if(!isBD()){d.k.inf.y=d.ser.inf;d.k.finf.y=d.ser.finf;d.k.res.y=d.ser.res}
- d.ops={foodRes:rr(66,78),cyber:rr(44,56),relief:0,committed:0};
- // Ministries
- d.min=MINS.map(([n,obj,kp])=>{const kpi=kp.map(([kn,u,t])=>({n:kn,u,t,a:t*rr(.58,1.05)}));const att=kpi.reduce((s,x)=>s+Math.min(1.1,x.a/x.t),0)/kpi.length*100;const exU=rr(30,40),util=Math.max(8,exU+rr(-18,10));const tot=isBD()?BD_BUDGET.tot:c.exp*1.3;const alloc=tot*rr(.02,.11);const delayed=ri(0,6);
-  return{n,obj,kpi,mt:kpi.map(x=>({...x,a:x.a*rr(.95,1.04)})),att,util,exU,alloc,delayed,pend:ri(3,14),comp:ri(300,6000),compRes:rr(48,92),score:att*.55+Math.min(100,util/exU*100)*.25+(100-delayed*12)*.2,des:'Minister',review:false,
-   ach:[pick(['Digital service portal launched','Procurement rules simplified','Field inspections doubled','Backlog cut by a fifth','Donor co-financing secured']),pick(['Quarterly targets published','Regional offices staffed','New dashboard reporting live','Cost overruns recovered on two contracts'])],
-   out:[pick(['Approval of revised project cost','Transfer of land for priority site','Sign-off on staffing plan','Release of second budget tranche']),pick(['Inter-ministry dispute on mandate','Tariff adjustment proposal','Policy note awaiting cabinet'])]}});
- {const lo=Math.min(...d.min.map(m=>m.score)),hi=Math.max(...d.min.map(m=>m.score));d.min.forEach(m=>m.score=Math.round(50+(m.score-lo)/(hi-lo||1)*42))}
- d.min.sort((a,b)=>b.score-a.score);
- const rn=d.reg.map(r=>r.n);
- d.proj=shuffle(PROJT).slice(0,16).map((t,i)=>{const r=pick(rn);let r2=pick(rn);if(r2===r)r2=rn[(rn.indexOf(r)+1)%rn.length];const budget=(isBD()?BD_BUDGET.tot:c.exp)*rr(.0012,.012);const pct=rr(12,96);const planned=Math.min(100,pct+rr(-6,24));const delay=planned-pct>8?ri(3,22):planned-pct>3?ri(1,4):0;const dl=ri(3,36);
-  return{name:t[1].replace('{r}',r).replace('{r2}',r2),ministry:t[0],sector:t[2],reg:r,budget,spent:budget*Math.min(1.15,pct/100*rr(.9,1.3)),pct,planned,deadline:monthAhead(dl),expected:monthAhead(dl+delay),delay,contractor:'Consortium '+String.fromCharCode(65+i),reasons:delay?shuffle(REASONS).slice(0,delay>8?2:1):[],risk:delay>10?'High':delay>3?'Medium':'Low'}});
- d.sect=SECTORS.map(n=>({n,v:rr(48,88)}));
- const regFor=t=>isBD()?(['Flood'].includes(t)?pick(RIVERINE):t==='Cyclone'?pick(COASTAL):t==='Fire'||t==='Industrial accident'?pick(['Gazipur','Narayanganj','Dhaka','Chattogram']):pick(rn)):pick(rn);
- const IT=[['Flood','River above danger level; low-lying villages inundated'],['Cyclone','Cyclone warning; evacuation to shelters under way'],['Fire','Major fire at industrial cluster'],['Industrial accident','Chemical leak at factory'],['Transport accident','Passenger train derailment'],['Disease outbreak','Dengue cases above seasonal threshold'],['Infrastructure failure','Grid substation trip; feeders out'],['Food shortage','Local staple shortage reported at markets']];
- d.inc=shuffle(IT).slice(0,5).map((t,i)=>{const sev=i<2?ri(3,4):ri(1,2);return{id:'INC-'+(4100+i),type:t[0],desc:t[1],reg:regFor(t[0]),sev,aff:ri(2,140)*(sev*900),teams:ri(3,40),relief:(isBD()?BD_BUDGET.tot:c.exp)*rr(.0001,.0008),shel:ri(4,120),hosp:ri(2,30),prog:rr(10,55),needs:shuffle(['Drinking water','Boats','Medical teams','Tarpaulins','Generators','Dry food','Search & rescue','Field hospital']).slice(0,ri(1,3)),lvl:sev>=3?2:1,upd:tsStr(ri(10,300))}});
- d.inc.sort((a,b)=>b.sev-a.sev);
- const wm=d.min[d.min.length-1].n, dp=[...d.proj].sort((a,b)=>b.delay-a.delay)[0];
- const reliefAmt=isBD()?3:(c.exp*1000*.0006);
- d.dec=[
-  {k:'relief',n:`Relief for the ${d.inc[0].type.toLowerCase()} in ${d.inc[0].reg}`,t:`Release emergency relief of ${isBD()?'Tk '+nf(reliefAmt*100,0)+' crore':nf(reliefAmt,1)+' bn '+cu} for the ${d.inc[0].type.toLowerCase()} in ${d.inc[0].reg}`,from:'Disaster Management',due:'Today',imp:'High',amt:reliefAmt/1000,inc:0},
-  {k:'grain',n:'Staple grain import',t:`Approve import of 500,000 tonnes of staple grain to restore public reserves`,from:'Food',due:'Today',imp:'High'},
-  {k:'proj',n:`Revised cost for ${dp.name}`,t:`Approve revised cost and timeline for ${dp.name}`,from:dp.ministry,due:ahead(2),imp:'Medium',proj:d.proj.indexOf(dp)},
-  {k:'review',n:`Performance review of ${wm}`,t:`Convene a performance review of ${wm} (lowest ranked)`,from:'Cabinet Division',due:ahead(3),imp:'Medium',min:wm},
-  {k:'cyber',n:'Cyber-security directive',t:`Issue a cyber-security directive for critical infrastructure operators`,from:'ICT & Telecom',due:ahead(5),imp:'High'},
-  {k:'visit',n:`Delegation for the ${c.partners[0][0]} visit`,t:`Confirm delegation for the visit by ${c.partners[0][0]}`,from:'Foreign Affairs',due:ahead(7),imp:'Low'}
- ].map((x,i)=>({...x,id:i,status:'Pending'}));
- const ops=[{s:'s-c',k:'SIM',cat:'Emergency',t:`${d.inc[0].type} in ${d.inc[0].reg}: ${d.inc[0].desc.toLowerCase()}; about ${nf(d.inc[0].aff,0)} people affected`},{s:'s-w',k:'SIM',cat:'Infrastructure',t:`${dp.name} slipped a further month; now ${dp.delay} months late`}];
- d.ev=isBD()?[ops[0],...BD_EVENTS.slice(0,4),ops[1]]:[ops[0],{s:'s-w',k:'SIM',cat:'Energy',t:`Peak electricity shortfall reached ${nf(c.dem-c.gen,1)} GW`},{s:'s-w',k:'SIM',cat:'Economy',t:`Food inflation at ${nf(c.finf,1)}%; ${c.staples[4].toLowerCase()} prices up ${ri(6,18)}% week on week`},{s:'s-ok',k:'SIM',cat:'Economy',t:`FX reserves at ${nf(c.res,1)} bn USD`},ops[1]];
- const TR={BD:[14,20,9,25,4,.3,1.5,6],IN:[130,130,65,135,23,85,13,1],PK:[23,7,6,10,0,1.6,2,4]}[S.c],WATCH={BD:'Myanmar',IN:'Pakistan',PK:'Afghanistan'}[S.c];
- d.partners=c.partners.map(([n,a],i)=>({n,a,st:n===WATCH?'Watch':'Active',trade:TR[i],next:ahead(ri(4,80)),nx:pick(['Ministerial visit','Joint commission','Trade talks round','Summit sidelines','Investment forum'])}));
- d.sent=walk(8,1.2,30).map(v=>Math.max(-60,Math.min(60,v)));
- d.sec={border:['Land border — northern sector','Land border — eastern sector','Land border — western sector','Maritime zone','Airspace'].map(n=>({n,v:rr(52,90)})),ready:rr(70,90),terror:rr(58,78),mar:rr(62,85),prep:rr(55,80),cy:walk(40,.25,30).map(v=>Math.max(5,v))};
- return d;
-}
-
-/* ---------- Audit ---------- */
-const fnv=s=>{let h=0x811c9dc5;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,0x01000193)}return(h>>>0).toString(16).padStart(8,'0')};
-function log(a){const prev=S.audit.length?S.audit[S.audit.length-1].h:'00000000';const t=new Date().toISOString().slice(11,19);const e={t,who:ROLES[S.role].n,a};e.h=fnv(prev+t+e.who+a);S.audit.push(e);if($('#drawer').classList.contains('open'))drawer()}
-
-/* ---------- Helpers ---------- */
-const KN={SIM:'Simulated',EST:'Estimate',FCST:'Forecast / target',PUB:'Published',VER:'Verified',UNV:'Unverified',MAN:'Manual entry',SUR:'Survey',OFF:'Official record'};
-const tag=k=>`<span class="tg t-${k}">${KN[k]}</span>`;
-const head=(t,f,sub)=>`<header class="sh"><h1>${t}</h1>${f?`<p class="find">${f}</p>`:''}${sub?`<p class="lede">${sub}</p>`:''}</header>`;
-const P=(t,inner,o={})=>`<section class="pn ${o.cls||''}" ${o.id?`id="${o.id}"`:''}><h2>${t}${o.tag?' '+tag(o.tag):''}</h2>${inner}</section>`;
-const short=v=>{const a=Math.abs(v);return a>=1e5?nf(v/1e3,0)+'k':a>=100?nf(v,0):a>=10?nf(v,1):nf(v,2)};
-function delta(cur,old,k){if(old==null)return'<span class="dl">—</span>';const dv=cur-old;if(Math.abs(dv)<1e-9)return'<span class="dl">no change</span>';const up=dv>0;const pp=k.unit.startsWith('%');const txt=pp?nf(Math.abs(dv),2)+' pp':nf(Math.abs(dv/old*100),1)+'%';if(pp?Math.abs(dv)<.005:Math.abs(dv/old)<.0005)return'<span class="dl">flat</span>';const cls=k.good==='none'?'':((k.good==='up')===up?'g':'b');return`<span class="dl ${cls}">${up?'▲':'▼'} ${txt}</span>`}
-function spark(a,col='#5b9bff'){a=a.filter(v=>v!=null);if(a.length<2)return'';const lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;return`<svg class="spk" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" points="${a.map((v,i)=>(i/(a.length-1)*100).toFixed(1)+','+(24-(v-lo)/r*22).toFixed(1)).join(' ')}"/></svg>`}
-function kpiTile(k){if(!k)return'';
- if(k.pub){const h=(k.hist||[]).filter(x=>x[1]!=null);const last=h.length?h[h.length-1]:null,prev=h.length>1?h[h.length-2]:null;const dd=!k.histOnly&&prev?`<span>vs ${esc(prev[0])} ${delta(k.val,prev[1],k)}</span>`:'';const yy=!k.histOnly&&h.length>=12?`<span>vs ${esc(h[0][0])} ${delta(k.val,h[0][1],k)}</span>`:'';
-  return`<div class="kpi"><div class="kl">${esc(k.label)}</div><div class="kv">${nf(k.val,k.d)}<small>${esc(k.unit)}</small></div>${k.sub?`<div class="ks">${esc(k.sub)}</div>`:''}${dd||yy?`<div class="kd">${dd}${yy}</div>`:''}${h.length>2?spark(h.map(x=>x[1]),'#38c6d9'):''}${k.conflict?`<div class="cf">Sources differ: ${esc(k.conflict)}</div>`:''}${k.stale?`<div class="stale">Out of date: ${esc(k.stale)}</div>`:''}<div class="src"><span class="k k-${k.kind}">${KN[k.kind]}</span><span>${esc(k.src)} · ${esc(k.as)}</span></div></div>`}
- return`<div class="kpi"><div class="kl">${esc(k.label)}</div><div class="kv">${nf(k.val,k.d)}<small>${esc(k.unit)}</small></div>${k.sub?`<div class="ks">${esc(k.sub)}</div>`:''}<div class="kd"><span>Day ${delta(k.val,k.prev,k)}</span><span>Month ${delta(k.val,k.m[0],k)}</span><span>Year ${delta(k.val,k.y[0],k)}</span></div>${spark(k.m)}<div class="src"><span class="k k-${k.kind}">${KN[k.kind]}</span><span>${esc(k.src)} · ${k.ts}</span></div></div>`}
-const kg=ids=>`<div class="kg">${ids.filter(i=>D.k[i]).map(i=>kpiTile(D.k[i])).join('')}</div>`;
-let PEND=[];const FIG=new Map();
-const ro=new ResizeObserver(es=>{for(const e of es){const f=FIG.get(e.target);if(f)f()}});
-function fig(drawer,h=230){const id='f'+Math.random().toString(36).slice(2,9);PEND.push([id,drawer]);return`<div class="fig" style="min-height:${h}px"><svg id="${id}" role="img"></svg></div>`}
-const COL=['#5b9bff','#38c6d9','#f0b23e','#ef5a5a','#b9a3ff'];
-function line(series,labels,o={}){return s=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const L=46,Rt=14,T=10,B=24;const all=series.flatMap(x=>x.v).filter(v=>v!=null).concat(o.ref!=null?[o.ref]:[]);let lo=Math.min(...all),hi=Math.max(...all);if(o.zero)lo=Math.min(0,lo);const p=(hi-lo)*.12||Math.abs(hi)*.1||1;lo-=p;hi+=p;const n=labels.length;const X=i=>L+(W-L-Rt)*i/(n-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));let g='';const rs=(hi-lo)/4,mg=10**Math.floor(Math.log10(rs)),ns=[1,2,2.5,5,10].map(m=>m*mg).find(x=>x>=rs*.999),dd=ns>=1?0:ns>=.1?1:2;for(let v=Math.ceil(lo/ns)*ns;v<=hi+1e-9;v+=ns){const t=Math.abs(v)>=1e4?nf(v/1e3,0)+'k':nf(Math.abs(v)<1e-9?0:v,dd);g+=`<line x1="${L}" x2="${W-Rt}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-6}" y="${Y(v)+4}" class="ax" text-anchor="end">${t}</text>`}const step=Math.ceil(n/(W<520?3:6));for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-6}" class="ax" text-anchor="${i?'middle':'start'}">${esc(labels[i])}</text>`;if(o.ref!=null)g+=`<line x1="${L}" x2="${W-Rt}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#95a3ba" stroke-dasharray="3 4"/>`;
- series.forEach((sr,j)=>{const c=sr.c||COL[j];const pts=sr.v.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);g+=`<path d="${pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="2"${sr.dash?' stroke-dasharray="5 4"':''}/>`;if(sr.dots)pts.forEach(q=>g+=`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="${c}"/>`);else if(pts.length)g+=`<circle cx="${pts[pts.length-1][0]}" cy="${pts[pts.length-1][1]}" r="3.5" fill="${c}"/>`});s.innerHTML=g}}
-const lastv=a=>{for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i]};
-const legend=(series,u='')=>`<div class="lg">${series.map((s,j)=>`<span><i style="background:${s.c||COL[j]}"></i>${esc(s.n)}<b>${nf(lastv(s.v),s.d??1)}${u}</b></span>`).join('')}</div>`;
-const chart=(series,labels,u,o,h)=>legend(series,u)+fig(line(series,labels,o),h);
-const bars=rows=>`<div class="bars">${rows.map(r=>`<div class="br"><span class="bl" title="${esc(r.l)}">${esc(r.l)}</span><span class="bt"><i class="${r.c||''}" style="width:${Math.max(1,Math.min(100,r.p)).toFixed(1)}%"></i>${r.m!=null?`<b style="left:${Math.min(100,r.m).toFixed(1)}%"></b>`:''}</span><span class="bv">${r.t}</span></div>`).join('')}</div>`;
-const table=(h,rows,o={})=>{const cl=i=>[h[i]&&h[i].startsWith('#')?'n':'',(o.hn||[]).includes(i)?'hn':'',o.w===i?'w':''].join(' ');return`<div class="scroll"><table class="${o.stack?'stack':''}"><thead><tr>${h.map((x,i)=>`<th class="${cl(i)}">${x.replace(/^#/,'')}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{r=Array.isArray(r)?{cells:r}:r;return`<tr ${r.attr||''}>${r.cells.map((c,i)=>`<td class="${cl(i)}">${c}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`};
-const pill=(s,t)=>`<span class="pill ${s}"><span class="dot"></span>${t||SW[s]}</span>`;
-const list=items=>`<ul class="list">${items.map(x=>`<li class="${x.s}"><span class="dot"></span><span>${x.t}${x.m?`<small>${x.m}</small>`:''}</span></li>`).join('')}</ul>`;
-const money=v=>isBD()?'Tk '+nf(v*1e5,0)+' crore':nf(v*1000,v*1000>=100?0:1)+' bn '+C[S.c].cur;
-const seg=(act,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" class="${v===cur?'on':''}">${l}</button>`).join('')}</div>`;
-const regN=()=>C[S.c].prov.toLowerCase();
-const top=(arr,f,n)=>[...arr].sort((a,b)=>f(b)-f(a)).slice(0,n);
-
-/* Region map: real 64-district map for Bangladesh, schematic tiles elsewhere */
-function rmap(val,fmt,stf,o={}){
- if(isBD()){
-  if(!MAP)return`<div class="note">Loading district map…</div>`;
-  const byN=Object.fromEntries(D.reg.map(r=>[r.n,r]));
-  const paths=MAP.dist.map(m=>{const r=byN[m.n];if(!r)return'';const v=val(r);return`<path class="d ${stf(v,r)} ${o.on===m.n?'on':''}" d="${m.d}" data-act="${o.act||'tip'}" data-v="${esc(m.n)}" data-tip="${esc(m.n)}|${esc(r.dv)} division|${esc(String(fmt(v,r)))}"><title>${esc(m.n)}: ${esc(String(fmt(v,r)))}</title></path>`}).join('');
-  const dv=Object.values(MAP.div).map(d=>`<path class="dv" d="${d}"/>`).join('');
-  const worst=o.rank?top(D.reg,r=>o.rank(val(r)),5):[];
-  return`<div class="map"><svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="Map of Bangladesh's 64 districts">${paths}${dv}</svg><div><div class="tip">${o.on&&byN[o.on]?`<b>${esc(o.on)}</b>${esc(byN[o.on].dv)} division<br>${esc(String(fmt(val(byN[o.on]),byN[o.on])))}`:'<b>Tap a district</b>for its figures'}</div>${worst.length?`<div class="mh">${o.rankTitle||'Most urgent'}</div>${list(worst.map(r=>({s:stf(val(r),r),t:esc(r.n),m:esc(String(fmt(val(r),r)))})))}`:''}<div class="mlg">${(o.legend||[['s-ok','Stable'],['s-w','Watch'],['s-c','Critical']]).map(([c,l])=>`<span><i style="background:${c==='s-ok'?'#2a8e9c':c==='s-w'?'#b9862f':c==='s-c'?'#c44646':'#1a2742'}"></i>${l}</span>`).join('')}</div></div></div><p class="note">64 districts, white lines = divisions. Boundaries: geoBoundaries (CC BY 4.0) / BBS.</p>`}
- const rg=D.reg;const cols=Math.max(...rg.map(r=>r.x))+1;
- return`<div class="tmap" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${rg.map(r=>{const v=val(r);return`<button class="tile ${stf(v,r)} ${o.on===r.n?'on':''}" style="grid-column:${r.x+1};grid-row:${r.y+1}" ${o.act?`data-act="${o.act}" data-v="${esc(r.n)}"`:'tabindex="-1"'} title="${esc(r.n)}"><span>${esc(r.n)}</span><b>${fmt(v,r)}</b></button>`}).join('')}</div><p class="note">Schematic tile map: each ${regN()} is placed roughly where it lies, not to scale.</p>`}
-
-/* ---------- Linked effects ---------- */
-function ripple(title,ch){D.rip.unshift({t:tsStr(0),title,ch});const el=$('#toast');el.innerHTML=`<h4>${esc(title)}</h4><ul>${ch.map(c=>`<li>${c.txt} <a href="#${c.r}" data-act="closetoast">${c.sec}</a></li>`).join('')}</ul><p class="sm2">${ch.length} linked change${ch.length>1?'s':''} · <a href="#overview" data-act="seerip">See what changed</a></p><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn sm" data-act="closetoast">Close</button></div>`;el.classList.add('open');clearTimeout(ripple.t);ripple.t=setTimeout(()=>el.classList.remove('open'),innerWidth<900?5000:9000)}
-const bump=(i,dv)=>{const x=D.idx[i];const o=x.v;x.v=Math.max(0,Math.min(100,x.v+dv));x.ch+=dv;return`${x.n}: ${nf(o,0)} → ${nf(x.v,0)}`};
-const minBy=n=>D.min.find(m=>m.n===n);
-function effect(x,stt){const ch=[];const c=D.c;
- if(stt==='More information requested'){ch.push({txt:`Request sent to ${esc(x.from)}; decision stays open`,sec:'Ministries',r:'ministries'});return ch}
- if(stt==='Approved'){
-  if(x.k==='relief'){const i=D.inc[x.inc];const o=i.prog;i.prog=Math.min(100,i.prog+25);i.teams+=12;i.relief+=x.amt;i.needs=i.needs.slice(1);D.ops.committed+=x.amt;const m=minBy('Disaster Management');m.util+=3;
-   ch.push({txt:`${esc(i.type)} in ${esc(i.reg)}: response ${nf(o,0)}% → ${nf(i.prog,0)}%, 12 more teams`,sec:'Disaster',r:'disaster'},{txt:`Disaster Management budget use +3 points; ${money(x.amt)} committed`,sec:'Budget',r:'budget'},{txt:bump(9,6),sec:'Overview',r:'overview'},{txt:bump(2,1.2),sec:'Citizens',r:'citizens'})}
-  if(x.k==='grain'){const o=D.ops.foodRes;D.ops.foodRes=Math.min(110,o+16);D.imp.res-=.21;D.imp.finf-=.3;
-   ch.push({txt:`Public grain reserves ${nf(o,0)}% → ${nf(D.ops.foodRes,0)}% of target`,sec:'Agriculture & Food',r:'agriculture'},{txt:bump(7,5),sec:'Overview',r:'overview'},{txt:`Estimated FX reserves impact −0.21 bn USD over 3 months`,sec:'Economy',r:'economy'},{txt:`Forecast food inflation −0.3 pp within two months`,sec:'Economy',r:'economy'})}
-  if(x.k==='proj'){const p=D.proj[x.proj];const ob=p.budget;p.budget*=1.08;p.risk='Medium';p.reasons=[...p.reasons,'Revised cost approved'];D.imp.def+=.01;
-   ch.push({txt:`${esc(p.name)}: budget ${money(ob)} → ${money(p.budget)}; risk now Medium`,sec:'Infrastructure',r:'infrastructure'},{txt:bump(5,1),sec:'Overview',r:'overview'},{txt:`Deficit impact +0.01 pp of GDP (estimate)`,sec:'Economy',r:'economy'})}
-  if(x.k==='review'){const m=minBy(x.min);m.review=true;ch.push({txt:`${esc(x.min)} flagged "Under PM review" in the ranking`,sec:'Ministries',r:'ministries'},{txt:bump(4,.5),sec:'Overview',r:'overview'})}
-  if(x.k==='cyber'){const o=D.ops.cyber;D.ops.cyber=Math.min(100,o+9);ch.push({txt:`Cyber defence score ${nf(o,0)} → ${nf(D.ops.cyber,0)}`,sec:'Security',r:'security'},{txt:bump(3,3),sec:'Overview',r:'overview'})}
-  if(x.k==='visit'){ch.push({txt:bump(8,1.5),sec:'Foreign Affairs',r:'foreign'})}
-  if(x.k==='pmesc'){const i=D.inc[x.inc];i.teams=Math.round(i.teams*1.6);i.prog=Math.min(100,i.prog+15);ch.push({txt:`National response authorised: ${esc(i.type)} teams ${i.teams}, progress ${nf(i.prog,0)}%`,sec:'Disaster',r:'disaster'},{txt:bump(9,5),sec:'Overview',r:'overview'})}
- }else{
-  if(x.k==='relief'||x.k==='pmesc'){const i=D.inc[x.inc];i.needs=[...new Set([...i.needs,'Relief funds'])];ch.push({txt:`${esc(i.type)} in ${esc(i.reg)}: "Relief funds" added to outstanding needs`,sec:'Disaster',r:'disaster'},{txt:bump(2,-1.5),sec:'Citizens',r:'citizens'})}
-  else if(x.k==='grain'){ch.push({txt:bump(7,-2),sec:'Overview',r:'overview'},{txt:'Shortage early warning stays red',sec:'Agriculture & Food',r:'agriculture'})}
-  else ch.push({txt:'No change until the decision is taken',sec:'Overview',r:'overview'})}
- return ch}
-
-/* ---------- Briefing content ---------- */
-function brief(){const d=D,c=d.c,k=d.k;const bottom=d.min.slice(-3).reverse();const late=[...d.proj].sort((a,b)=>b.delay-a.delay).filter(p=>p.delay>0);const worstH=top(d.reg,r=>r.hneed,1)[0];const drop=top(d.reg,r=>r.drop,1)[0];
- return[
- {h:'National situation summary',i:[`${c.name} is ${overall()>=65?'broadly stable':'under strain'} (average of nine national indices: ${nf(overall(),0)}/100). Weakest: ${[...d.idx].slice(0,9).sort((a,b)=>a.v-b.v).slice(0,2).map(x=>x.short+' ('+nf(x.v,0)+')').join(' and ')}.`,`${d.inc.filter(x=>x.sev>=3).length} severe emergencies active; national security status ${secTxt().toLowerCase()}.`]},
- {h:'Top developments (last 24 hours)',i:d.ev.slice(0,5).map(e=>e.t+(e.k==='SIM'?' [simulated]':''))},
- {h:'Economic performance',i:[`Inflation ${nf(k.inf.val,2)}% (food ${nf(k.finf.val,2)}%); policy rate ${nf(k.rate.val,2)}%.`,`Reserves ${nf(k.res.val,2)} bn USD${isBD()?' (BPM6)':''}; ${c.cur} at ${nf(k.fxr.val,2)} per USD${isBD()?' (June figure — update needed)':''}.`,`Revenue collection at ${nf(k.tax.val,0)}% of target; fiscal deficit ${nf(k.def.val,1)}% of GDP.`]},
- {h:'National security assessment',i:[`Overall status: ${secTxt()}. Cyber defence score ${nf(d.ops.cyber,0)}/100; no confirmed breach of critical systems.`,`Border and maritime sectors within normal range. Details in the restricted security section.`]},
- {h:'Ministry performance',i:[`Highest ranked: ${d.min[0].n} (${d.min[0].score}).`,`Falling behind: ${bottom.map(m=>m.n+' ('+m.score+')').join(', ')}.`]},
- {h:'Major infrastructure updates',i:late.slice(0,3).map(p=>`${p.name}: ${nf(p.pct,0)}% complete, ${p.delay} months late — ${p.reasons.join('; ').toLowerCase()}.`)},
- {h:'Public health and education',i:[`${worstH.n} has the highest health pressure: hospital occupancy ${nf(worstH.occ,0)}%, medicine stock-outs ${nf(worstH.stock,0)}%.`,`Highest school dropout: ${drop.n} (${nf(drop.drop,1)}%).`]},
- {h:'International developments',i:d.partners.slice(0,3).map(p=>`${p.n}: ${p.nx.toLowerCase()} on ${p.next} — ${p.a.toLowerCase()}.`)},
- {h:'Emerging risks',i:[`Peak power shortfall ${nf(k.short.val,1)} GW today; ${isBD()?'record load-shedding of 3.76 GW in August shows summer risk':'may widen in the hot season'}.`,`Food and energy security index at ${nf(d.idx[7].v,0)}; public grain reserves ${nf(d.ops.foodRes,0)}% of target.`,isBD()?`NBR revenue at 72% of target for July–October; bank bad loans at 32.78%.`:`${late.filter(p=>p.risk==='High').length} major projects at high risk of further delay.`]},
- {h:'Pending decisions requiring the Prime Minister',i:d.dec.filter(x=>x.status==='Pending').map(x=>`${x.t} (from ${x.from}, due ${x.due})`)}
- ]}
-const overall=()=>D.idx.slice(0,9).reduce((a,x)=>a+x.v,0)/9;
-const secTxt=()=>{const v=D.idx[3].v;return v>=70?'Guarded':v>=55?'Elevated':'High'};
-function decHTML(){const all=S.decAll||D.dec.length<=3;const L=all?D.dec:[...D.dec.filter(x=>x.status==='Pending'),...D.dec.filter(x=>x.status!=='Pending')].slice(0,3);return`<div class="dec">${L.map(x=>`<div class="dc ${x.status!=='Pending'?'done':''}"><p>${esc(x.t)}</p><small>From ${esc(x.from)} · due ${esc(x.due)} · impact ${x.imp} · <b>${x.status}</b></small>${x.status==='Pending'&&ROLES[S.role].lvl>=3?`<div class="acts"><button class="btn sm pri" data-act="dec" data-v="${x.id}|Approved">Approve</button><button class="btn sm" data-act="dec" data-v="${x.id}|Deferred">Defer</button><button class="btn sm" data-act="dec" data-v="${x.id}|More information requested">Ask for more</button></div>`:x.status==='Pending'?'<small style="display:block;margin-top:6px">Only the Prime Minister role can decide.</small>':''}</div>`).join('')}</div>${D.dec.length>3?`<button class="btn sm" style="margin-top:10px" data-act="decall">${all?'Show fewer':'Show all '+D.dec.length+' decisions'}</button>`:''}<p class="note">A decision is recorded, sent to the ministry and logged. The system never carries it out itself.</p>`}
-function ripHTML(){return D.rip.length?`<div class="rip">${D.rip.map(r=>`<div class="rp"><b>${esc(r.title)}</b> <small style="color:var(--mu2)">${r.t}</small><ul>${r.ch.map(c=>`<li>${c.txt} <a href="#${c.r}">${c.sec}</a></li>`).join('')}</ul></div>`).join('')}</div>`:'<div class="empty">Approve or defer a decision on the left.<br>Its effects on other sections will appear here.</div>'}
-
-/* ---------- Sections ---------- */
-const V={};
-V.overview=()=>{const d=D,k=d.k,low=[...d.idx].slice(0,9).sort((a,b)=>a.v-b.v);const sev=d.inc.filter(z=>z.sev>=3);const pend=d.dec.filter(x=>x.status==='Pending');
- const five=[
-  {l:'Inflation',v:nf(k.inf.val,2),u:'%',m:isBD()?'Oct · BBS':'Simulated',s:st(k.inf.val,5,8,false),r:'economy'},
-  {l:isBD()?'Usable FX reserves':'FX reserves',v:nf(k.res.val,isBD()?2:1),u:' bn USD',m:isBD()?'5 Nov · Bangladesh Bank':'Simulated',s:isBD()?st(k.res.val/c_impM(),4,3):'s-ok',r:'economy'},
-  {l:'Power shortfall today',v:nf(k.short.val,1),u:' GW',m:'Simulated live feed',s:st(k.short.val,.3,1,false),r:'energy'},
-  {l:'Severe emergencies',v:sev.length,u:'',m:nf(sev.reduce((a,x)=>a+x.aff,0),0)+' people affected',s:sev.length?'s-c':'s-ok',r:'disaster'},
-  {l:'Decisions waiting',v:pend.length,u:'',m:pend.filter(x=>x.due==='Today'||x.due==='Now').length+' due today',s:pend.length>3?'s-w':'s-ok',r:'overview'}];
- const alerts=[
-  sev[0]&&{s:'s-c',t:`${sev[0].type} in ${sev[0].reg}`,m:`Severity ${sev[0].sev}/4 · response ${nf(sev[0].prog,0)}% · escalation level ${sev[0].lvl}`,r:'disaster'},
-  isBD()?{s:'s-c',t:'Revenue far behind target',m:'NBR at 72% of target, July–October (published)',r:'budget'}:{s:'s-w',t:`Inflation at ${nf(k.inf.val,1)}%`,m:'Simulated',r:'economy'},
-  {s:d.ops.foodRes<85?'s-w':'s-ok',t:`Grain reserves at ${nf(d.ops.foodRes,0)}% of target`,m:(D.dec.find(x=>x.k==='grain')||{}).status==='Approved'?'Import approved today · simulated stock data':'Import decision pending · simulated stock data',r:'agriculture'}].filter(Boolean);
- return head('Executive overview','',`Snapshot at ${tsStr(0)}, ${d.c.tz.split('/')[1]} time`)+`<section class="pulse" id="pulse"><p class="find">${esc(d.c.name)} is ${overall()>=65?'broadly stable':'under strain'}: ${low[0].short} and ${low[1].short} need attention today</p>
- <div class="p5">${five.map(x=>`<a class="pn5 ${x.s}" href="#${x.r}"><div class="l">${x.l}</div><div class="v">${x.v}<small>${x.u}</small></div><div class="m">${x.m}</div></a>`).join('')}</div>
- <div class="al3">${alerts.map(a=>`<a class="al ${a.s}" href="#${a.r}"><span class="dot"></span><span><b>${esc(a.t)}</b><small>${esc(a.m)}</small></span></a>`).join('')}</div>
- <div class="more"><span>${isBD()?'Economic figures are published Bangladesh data; operations data (incidents, ministries, projects, districts) is simulated.':'All figures on this dashboard are simulated.'}</span><a href="#briefing">Read the daily briefing</a></div></section>`
- +`<div class="g2">${P('Decisions awaiting the Prime Minister',decHTML(),{id:'decs'})}${P('What your decisions changed',ripHTML(),{id:'ripple'})}</div>`
- +P(`Stability by ${regN()}`,rmap(r=>r.stab,v=>nf(v,0)+' / 100 stability',v=>st(v,70,55),{rank:v=>-v,rankTitle:'Lowest stability'}),{id:'omap',tag:'SIM'})
- +`<h3 class="sub">National indices</h3><div class="ixg">${d.idx.map((x,i)=>{const s=st(x.v,70,55);const txt=i===3?secTxt():i===9?String(d.inc.length)+' active':null;return`<div class="ix ${s}"><div class="il">${x.n}</div><div class="iv">${txt||nf(x.v,0)}<small>${txt?'':'/100'}</small></div><div class="is"><span class="dot"></span>${SW[s]} <span class="dl ${x.ch>=0?'g':'b'}">${x.ch>=0?'▲':'▼'} ${nf(Math.abs(x.ch),1)}</span></div><div class="im"><i style="width:${x.v}%"></i></div></div>`}).join('')}</div><p class="note">Composite indices are simulated for the demo; in production each is computed from the source data with a published method.</p>`
- +`<h3 class="sub">Key national indicators</h3>`+kg(['pop','gdp','gr','inf','res','fxr','rate','debt','un','rev','exp','def','short','ex','im','rem'])};
-const c_impM=()=>isBD()?8.44:C[S.c].im/12;
-
-V.security=()=>{const lv=ROLES[S.role].lvl;if(lv<2)return head('National security & defence','Restricted section')+`<div class="lock"><h2 style="justify-content:center">Secret clearance required</h2><p class="lede" style="margin:0 auto 14px">Your role (${ROLES[S.role].n}) cannot open this section. Switch to an authorised role in Settings; you will be asked for a second authentication factor. The attempt has been logged.</p></div>`;
- const d=D,s=d.sec;
- const inc=[['Attempted ransomware on a state utility','Contained; no data loss confirmed','Level 2','High','Mandate a patching deadline for utilities; fund the response team'],['Smuggling at a border crossing','Seizures up; pattern under review','Level 1','Medium','Joint task force with customs'],['Coordinated false claims about flood relief','Tracked at topic level only','Level 1','Medium','Publish relief figures daily'],['Unrest risk around fuel prices','Assessed from public reporting','Level 2','Medium','Stagger price change; targeted transport subsidy']];
- return head('National security & defence',`Security status ${secTxt().toLowerCase()}: cyber pressure is the main concern this week`,'Aggregate assessments only.')
- +`<div class="banner">Operational positions, intelligence sources and tactical details are excluded from this dashboard by design. ${lv>=3?'The classified annex sits in a separate, air-gapped system.':'The classified annex needs Top Secret clearance and a separate system.'}</div>`
- +`<div class="ixg ix6">${[['Overall assessment',d.idx[3].v,secTxt()],['Defence readiness (aggregate)',s.ready],['Cyber defence score',d.ops.cyber],['Terrorism threat (inverse)',s.terror],['Maritime security',s.mar],['Disaster preparedness',s.prep]].map(([n,v,t])=>{const c=st(v,70,55);return`<div class="ix ${c}"><div class="il">${n}</div><div class="iv">${t||nf(v,0)}<small>${t?'':'/100'}</small></div><div class="is"><span class="dot"></span>${SW[c]}</div><div class="im"><i style="width:${v}%"></i></div></div>`}).join('')}</div><br>`
- +`<div class="g2">${P('Border & maritime sectors',table(['Sector','Status','#Index'],s.border.map(b=>[esc(b.n),pill(st(b.v,70,55),b.v>=70?'Normal':b.v>=55?'Heightened':'High alert'),nf(b.v,0)])),{tag:'SIM'})}${P('Cyber intrusion attempts blocked per day',chart([{n:'Blocked attempts',v:s.cy,d:0}],dL,''),{tag:'SIM'})}</div>`
- +`<div class="g2">${P('Critical infrastructure protection',bars(['Power grid','Ports','Telecom networks','Banking & payments','Water utilities','Government data centres'].map(n=>{const v=rr(55,92);return{l:n,p:v,c:st(v,75,60),t:nf(v,0)}})),{tag:'SIM'})}${P('Readiness notes',list([{s:'s-ok',t:'National cyber emergency team on 24-hour rota',m:'Aggregate status only'},{s:'s-w',t:'Two utilities behind on critical patching',m:'Directive pending the PM\'s decision'},{s:'s-ok',t:'Coastal surveillance coverage normal',m:'Maritime sector'}]),{tag:'SIM'})}</div>`+P('Major security incidents',table(['Incident','Assessment','Escalation','Confidence','Recommended response'],inc.map(r=>r.map(esc)),{stack:true}),{tag:'SIM'})};
-
-V.economy=()=>{const d=D,k=d.k,c=d.c;const cover=k.res.val/c_impM();
- const risks=isBD()?[`Inflation ${nf(k.inf.val,2)}% has stayed above 8% all year, and wages (${nf(k.wage.val,2)}%) have trailed prices for 57 months [BBS].`,`Usable reserves of ${nf(k.res.val,2)} bn USD cover about ${nf(cover,1)} months of imports at September's import bill [Bangladesh Bank].`,`Bad loans at ${nf(k.npl.val,2)}% of all loans constrain credit to business.`,`NBR collected 72% of its July–October target; the full-year target needs about 45% growth.`]
-  :[`Inflation at ${nf(k.inf.val,1)}%; food ${nf(k.finf.val,1)}%.`,`Reserves cover about ${nf(cover,1)} months of imports.`,`Tax collection at ${nf(k.tax.val,0)}% of target.`];
- const infS=isBD()?[{n:'Headline',v:k.inf.hist.map(x=>x[1]),d:2,dots:true},{n:'Food',v:k.finf.hist.map(x=>x[1]),c:'#f0b23e',d:2,dots:true}]:[{n:'Headline CPI',v:d.ser.inf},{n:'Food',v:d.ser.finf,c:'#f0b23e'}];
- const infL=isBD()?k.inf.hist.map(x=>x[0]):mL;
- const imp=d.imp.res||d.imp.finf||d.imp.def;
- return head('Economy & finance',isBD()?`Inflation (${nf(k.inf.val,2)}%) and the revenue shortfall are the binding constraints; external accounts are holding`:`Growth ${nf(k.gr.val,1)}%, inflation ${nf(k.inf.val,1)}%`,isBD()?'Figures marked Published come from official Bangladesh releases as reported, with dates. Where sources disagree, both are shown.':'')
- +kg(isBD()?['gr','gdp','inf','finf','nfinf','wage','res','rem','ex','im','fxr','rate','npl','rev','def','un']:['gr','inf','finf','res','fxr','rate','debt','def','tax','fdi','ex','im','ipi','sme','npl','pov','un','mkt'])
- +`<div class="g2">${P(isBD()?'Inflation, last 12 months (BBS)':'Inflation, last 12 months',chart(infS,infL,'%')+(isBD()?'<p class="note">Gaps: food inflation for Jan–May 2026 not collected for this demo.</p>':''),{tag:isBD()?'PUB':'SIM'})}`
- +(isBD()?P('Usable reserves (BPM6), bn USD',chart([{n:'BPM6 reserves',v:k.res.hist.map(x=>x[1]),c:'#38c6d9',d:2,dots:true}],k.res.hist.map(x=>x[0]),'',{ref:c_impM()*4})+'<p class="note">Dashed line: 4 months of imports at the September bill. Only dated published readings are plotted.</p>',{tag:'PUB'}):P('Monthly exports and imports',chart([{n:'Exports',v:d.ser.ex},{n:'Imports',v:d.ser.im,c:'#ef5a5a'}],mL,' bn USD'),{tag:'SIM'}))+`</div>`
- +`<div class="g2">${isBD()?P('Remittance inflows by month, FY27',bars([['July',2.86],['August',2.97],['September',2.77],['October',2.87],['November (1–25)',2.57]].map(([l,v])=>({l,p:v/3.2*100,c:'s-ok',t:nf(v,2)+' bn'}))),{tag:'PUB'}):''}${P('AI economic analyst',`<div class="bf"><h4>Risks (facts from the figures above)</h4><ul>${risks.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Opportunities</h4><ul>${isBD()?'<li>Remittances up 11.5% and exports up 5.9% give room to rebuild reserves.</li><li>Food inflation at a 54-month low opens space for targeted rather than broad relief.</li>':'<li>Export diversification beyond the main export line.</li><li>Formal remittance channels can be deepened.</li>'}</ul><h4>Policy options to consider</h4><ul><li>Targeted food support for the poorest instead of broad price controls.</li><li>Restore monthly VAT filing discipline and digitise collection to close the revenue gap.</li><li>Ring-fence foreign-financed project disbursements to support reserves.</li></ul><p class="note">Options are suggestions, not decisions. <a href="#advisor">Ask the AI Advisor</a> for deeper analysis.</p></div>`,{tag:'EST'})}</div>`
- +P('Projected impact of today\'s decisions',imp?bars([{l:'FX reserves',p:Math.min(100,Math.abs(d.imp.res)*100),c:'s-w',t:(d.imp.res>0?'+':'')+nf(d.imp.res,2)+' bn USD'},{l:'Food inflation',p:Math.min(100,Math.abs(d.imp.finf)*100),c:'s-ok',t:nf(d.imp.finf,1)+' pp'},{l:'Deficit',p:Math.min(100,Math.abs(d.imp.def)*1000),c:'s-w',t:'+'+nf(d.imp.def,2)+' pp GDP'}])+'<p class="note">Estimates from simple rules, not forecasts from a model. Published figures above are not altered.</p>':'<p class="note" style="margin:0">No decisions taken yet today. Approve one on the overview to see its estimated economic effect here.</p>',{tag:'FCST'})};
-
-V.ministries=()=>{const d=D,m=d.min[S.min]||d.min[0];
- const rows=d.min.map((x,i)=>({attr:`class="cl ${i===S.min?'sel':''}" data-act="min" data-v="${i}" tabindex="0"`,cells:[i+1,esc(x.n)+(x.review?' '+tag('FCST').replace('Forecast / target','Under PM review'):''),`<b>${x.score}</b>`,nf(x.att,0)+'%',nf(x.util,0)+'% <small style="color:#7d8ba3">/ '+nf(x.exU,0)+'%</small>',x.delayed,nf(x.comp,0),pill(st(x.score,80,65),x.score>=80?'On track':x.score>=65?'Watch':'Behind')]}));
- return head('Ministry performance tracker',`${d.min.filter(x=>x.score<65).length} of ${d.min.length} ministries are behind target; ${esc(d.min[d.min.length-1].n)} ranks lowest`,'Score = 55% KPI attainment + 25% budget use against plan + 20% project delivery. Tap a ministry for its full card. Ministry data is simulated.')
- +P('Performance ranking',table(['#Rank','Ministry','#Score','#KPI attainment','#Budget used / expected','#Delayed projects','#Complaints (30 d)','Status'],rows,{hn:[3,4,5,6]}),{tag:'SIM',id:'mrank'})
- +`<div class="g2" id="mcard">${P(`Ministry of ${esc(m.n)}`,`<p style="margin:0 0 8px"><b>Minister:</b> name set at deployment · <span style="color:var(--mu)">${m.des}</span>${m.review?' · <b style="color:var(--amb)">Under PM review</b>':''}</p><div class="bf"><h4>Strategic objectives</h4><ul>${m.obj.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Annual KPIs — actual vs target</h4>${bars(m.kpi.map(x=>({l:x.n,p:x.a/x.t*100,m:100,c:st(x.a/x.t*100,95,80),t:nf(x.a,x.u==='d'?1:0)+(x.u==='%'?'%':' '+x.u)+' / '+x.t+(x.u==='%'?'%':'')})))}<h4>This month vs monthly target</h4>${bars(m.mt.map(x=>({l:x.n,p:x.a/x.t*100,m:100,c:st(x.a/x.t*100,95,80),t:nf(x.a/x.t*100,0)+'%'})))}<h4>Budget</h4>${bars([{l:'Allocation used',p:m.util,m:m.exU,c:st(m.util-m.exU,-5,-15),t:nf(m.util,0)+'% of '+money(m.alloc)}])}<p class="note">White marker = expected use by this point in the fiscal year.</p></div>`,{tag:'SIM'})}`
- +P('Delivery & accountability',`<div class="bf"><h4>Projects</h4><p style="margin:0">${m.pend} pending · ${m.delayed} delayed</p><h4>Major achievements</h4><ul>${m.ach.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Outstanding decisions</h4><ul>${m.out.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h4>Citizen complaints</h4><p style="margin:0">${nf(m.comp,0)} received in 30 days · ${nf(m.compRes,0)}% resolved</p></div>`)+`</div>`
- +P('Manual report for departments without digital integration',`<form class="mr" id="mrf"><select name="min" aria-label="Ministry">${d.min.map(x=>`<option>${esc(x.n)}</option>`).join('')}</select><input name="ind" placeholder="Indicator, e.g. Clinics open" required aria-label="Indicator"><input name="val" placeholder="Value" required aria-label="Value"><input name="by" placeholder="Submitted by (officer)" required aria-label="Submitted by"><button class="btn pri">Submit report</button></form>${S.manual.length?table(['Time','Ministry','Indicator','#Value','Submitted by','Status'],S.manual.map(r=>[r.t,esc(r.min),esc(r.ind),esc(r.val),esc(r.by),tag('MAN')+' awaiting verification']),{stack:true}):'<p class="note">Manual entries are marked "Manual entry" and stay unverified until the data owner confirms them.</p>'}`)};
-
-V.justice=()=>{const d=D;const cr=walk(140,.08,12);
- return head('Law, order & justice',`Court backlog keeps growing while recorded crime is flat`)
- +`<div class="kg">${[K('Recorded crime per 100k (12 m)',cr[11],'',{good:'down',src:'Police HQ'}),K('Median police response time',rr(14,32),' min',{good:'down',src:'Emergency call centre'}),K('Pending court cases',rr(3.2,4.6)*(S.c==='IN'?12:1),' m',{d:2,good:'down',vol:.005,src:'Supreme Court statistics'}),K('Case clearance rate',rr(82,97),'%',{src:'Judicial statistics'}),K('Prison occupancy',rr(150,210),'% of capacity',{good:'down',d:0,src:'Prisons directorate'}),K('Corruption cases investigated (FYTD)',ri(800,2400),'',{d:0,src:'Anti-corruption commission'}),K('Corruption prosecutions filed',ri(150,700),'',{d:0,src:'Anti-corruption commission'}),K('Public safety perception',rr(52,68),'/100',{d:0,src:'National survey',kind:'EST'})].map(kpiTile).join('')}</div>`
- +P('Crime per 100k by '+regN(),rmap(r=>r.crime,v=>nf(v,0)+' per 100k',v=>st(v,120,190,false),{rank:v=>v,rankTitle:'Highest crime rate'}),{tag:'SIM'})
- +`<div class="g2">${P('Recorded crime trend, 12 months',chart([{n:'Crime per 100k',v:cr,d:0},{n:'Same month last year',v:cr.map(v=>v*rr(.95,1.05)),c:'#95a3ba',dash:true,d:0}],mL,''),{tag:'SIM'})}`+P('Major law-and-order incidents',list([{s:'s-w',t:`Clashes at a transport hub in ${esc(d.reg[0].n)}; 14 arrests`,m:'Police HQ · '+tsStr(220)},{s:'s-w',t:`Protest over utility tariffs in ${esc(d.reg[2].n)} passed peacefully`,m:'District administration · '+tsStr(600)},{s:'s-ok',t:'Organised fraud ring dismantled; assets frozen',m:'Criminal investigation department · '+tsStr(900)}]),{tag:'SIM'})+`</div>`};
-
-V.health=()=>{const d=D;const tp=top(d.reg,r=>r.hneed,8);const vac=walk(88,.03,12);
- return head('Healthcare & public health',`${esc(tp[0].n)} and ${esc(tp[1].n)} need urgent health intervention`)
- +`<div class="kg">${[K('Hospital bed occupancy (national)',rr(78,92),'%',{good:'down',d:0,src:'Health information system'}),K('Emergency department capacity used',rr(80,104),'%',{good:'down',d:0,src:'Hospital reporting'}),K('Doctors per 10,000 people',rr(6,9),'',{src:'Health workforce registry',vol:.002}),K('Essential medicines in stock',rr(82,93),'%',{d:0,src:'Central medical stores'}),K('Maternal mortality (per 100k births)',rr(110,180),'',{d:0,good:'down',src:'Vital statistics',kind:'EST',vol:.002}),K('Infant mortality (per 1,000 births)',rr(20,32),'',{good:'down',src:'Vital statistics',kind:'EST',vol:.002}),K('Child vaccination coverage',vac[11],'%',{d:0,src:'Immunisation programme'}),K('Rural population within 5 km of a clinic',rr(62,80),'%',{d:0,src:'Facility registry',kind:'EST',vol:.002})].map(kpiTile).join('')}</div>`
- +P('Health pressure by '+regN(),rmap(r=>r.hneed,(v,r)=>`Need score ${v} · beds ${nf(r.occ,0)}% · stock-outs ${nf(r.stock,0)}%`,v=>st(v,55,75,false),{rank:v=>v,rankTitle:'Needs investment first'}),{tag:'SIM'})
- +P('Areas requiring urgent intervention',table([regN()[0].toUpperCase()+regN().slice(1),'#Bed occupancy','#ED load','#Doctors /10k','#Stock-outs','#Infant mortality','Priority'],tp.map(r=>[esc(r.n),nf(r.occ,0)+'%',nf(r.ed,0)+'%',nf(r.doc,1),nf(r.stock,0)+'%',nf(r.imr,0),pill(st(r.hneed,55,75,false),r.hneed>75?'Urgent':r.hneed>55?'Watch':'Normal')]),{hn:[2,3,5]}),{tag:'SIM'})
- +`<div class="g2">${P('Disease outbreaks & public health emergencies',list([{s:'s-c',t:`Dengue above seasonal threshold in ${esc(tp[0].n)}`,m:`${ri(900,4000)} cases this week · rapid response teams deployed`},{s:'s-w',t:`Acute watery diarrhoea cluster in ${esc(tp[2].n)}`,m:'Water testing under way'},{s:'s-ok',t:'Measles campaign reached 94% of target children',m:'Immunisation programme'}]),{tag:'SIM'})}${P('Vaccination coverage, 12 months',chart([{n:'Full child immunisation',v:vac,d:0}],mL,'%',{ref:95})+'<p class="note">Dashed line: 95% target.</p>',{tag:'SIM'})}</div>`};
-
-V.education=()=>{const d=D;const en=walk(96,.01,12),at=walk(86,.02,12);const inv=top(d.reg,r=>r.drop+r.tchr+(100-r.lit),6);
- return head('Education & human capital',`Learning gaps are widest in ${esc(inv[0].n)}; teacher shortages drive dropout`)
- +`<div class="kg">${[K('Primary net enrolment',en[11],'%',{src:'Education MIS'}),K('School attendance',at[11],'%',{src:'Education MIS'}),K('Adult literacy',d.c.lit,'%',{d:0,src:d.c.bureau,kind:'EST',vol:.001}),K('Secondary exam pass rate',rr(72,88),'%',{src:'Examination boards'}),K('Teacher vacancies',rr(8,16),'%',{good:'down',src:'Education MIS'}),K('Secondary dropout rate',rr(12,30),'%',{good:'down',src:'Education MIS',kind:'EST'}),K('Vocational trainees enrolled',rr(.4,2.2)*(S.c==='IN'?8:1),' m',{d:2,src:'Skills agency'}),K('Youth unemployment (15–24)',rr(10,22),'%',{good:'down',src:d.c.bureau+' labour survey',kind:'EST'})].map(kpiTile).join('')}</div>`
- +P('Literacy by '+regN(),rmap(r=>r.lit,v=>nf(v,0)+'% literacy',v=>st(v,80,70),{rank:v=>-v,rankTitle:'Lowest literacy'}),{tag:'SIM'})
- +`<div class="g2">${P('Enrolment and attendance, 12 months',chart([{n:'Enrolment',v:en},{n:'Attendance',v:at,c:'#38c6d9'}],mL,'%'),{tag:'SIM'})}${P('Where investment is needed most',table([regN()[0].toUpperCase()+regN().slice(1),'#Dropout','#Teacher gaps','#Literacy','Priority action'],inv.map(r=>[esc(r.n),nf(r.drop,1)+'%',nf(r.tchr,0)+'%',nf(r.lit,0)+'%',r.tchr>15?'Recruit teachers':r.drop>15?'Stipends and meals':'Repairs and labs']),{hn:[2,3]}),{tag:'SIM'})}</div>`};
-
-V.infrastructure=()=>{const d=D;const ps=d.proj.filter(p=>(S.reg==='All'||p.reg===S.reg)&&(S.pstat==='All'||(S.pstat==='Delayed'?p.delay>0:p.delay===0)));
- const late=d.proj.filter(p=>p.delay>0).length;
- return head('Infrastructure & development projects',`${late} of ${d.proj.length} major projects are behind schedule`,`Tap a ${regN()} on the map to filter the project list. Project data is simulated.`)
- +`<div class="g2">${P('Major projects by '+regN(),rmap(r=>d.proj.filter(p=>p.reg===r.n),v=>v.length?`${v.length} project${v.length>1?'s':''} · ${v.filter(p=>p.delay>0).length} late`:'No major project',v=>!v.length?'':v.some(p=>p.risk==='High')?'s-c':v.some(p=>p.delay>0)?'s-w':'s-ok',{act:'reg',on:S.reg,legend:[['s-ok','On schedule'],['s-w','Delayed'],['s-c','High risk'],['','None']]}),{id:'imap'})}${P('Infrastructure health by sector',bars(d.sect.map(s=>({l:s.n,p:s.v,c:st(s.v,72,58),t:nf(s.v,0)}))),{tag:'SIM'})}</div>`
- +P('Project register',`${seg('pstat',[['All','All'],['Delayed','Delayed'],['On time','On schedule']],S.pstat)}${S.reg!=='All'?`<p class="note" style="margin:0 0 8px">Showing ${esc(S.reg)} only · <button class="btn sm" data-act="reg" data-v="All">Show all</button></p>`:''}`+(ps.length?table(['Project','#Budget · spent','Progress','Deadline','Delay','Risk'],ps.map(p=>[`<b>${esc(p.name)}</b><br><small>${esc(p.ministry)} · ${esc(p.contractor)}</small>`,`${money(p.budget)}<br><small>${money(p.spent)} spent</small>${p.spent>p.budget?' <span class="tg t-UNV">Over</span>':''}`,`<div class="prog"><i style="width:${p.pct}%"></i></div><small>${nf(p.pct,0)}% · plan ${nf(p.planned,0)}%</small>`,`${p.expected}${p.delay?`<br><small>was ${p.deadline}</small>`:''}`,p.delay?`${p.delay} mo<br><small>${esc(p.reasons.join('; '))}</small>`:'—',pill(p.risk==='High'?'s-c':p.risk==='Medium'?'s-w':'s-ok',p.risk)]),{stack:true,w:0}):'<p class="note">No projects match this filter.</p>'),{tag:'SIM'})};
-
-V.agriculture=()=>{const d=D,c=d.c;const pr=c.staples.map((n,i)=>({n,v:walk(100,.04+i*.01,12).map((x,j)=>x+j*(i===4?1.4:.3))}));const fr=d.ops.foodRes;
- return head('Agriculture, food & water security',fr<85?`Grain reserves at ${nf(fr,0)}% of target; staple prices still rising`:`Grain reserves restored to ${nf(fr,0)}% of target`)
- +`<div class="kg">${[K('Public grain reserves vs target',fr,'%',{d:0,src:'Food ministry stock report'}),K('Cereal production (season est.)',S.c==='IN'?rr(330,345):S.c==='PK'?rr(42,48):rr(46,50),' m tonnes',{src:'Agriculture extension',kind:'EST',vol:.002}),K('Rice yield',rr(3,4.6),' t/ha',{d:2,src:'Crop survey',kind:'EST',vol:.003}),K('Fertiliser stock vs need',rr(72,96),'%',{d:0,src:'Fertiliser board'}),K('Irrigated cropland',rr(48,70),'%',{d:0,src:'Water resources',vol:.001}),K('Food imports (12-month)',(isBD()?101:c.im)*rr(.06,.1),' bn USD',{good:'down',src:c.trade}),K('Reservoir storage (average)',rr(48,74),'% of capacity',{d:0,src:'Water development board'})].map(kpiTile).join('')}${kpiTile(D.k.finf)}</div>`
- +`<div class="g2">${P('Staple retail price index (12 months ago = 100)',chart(pr.map((p,i)=>({n:p.n,v:p.v,c:COL[i],d:0})),mL,''),{tag:'SIM'})}`+P('Early warnings',list([fr<85?{s:'s-c',t:`Public grain reserve at ${nf(fr,0)}% of target`,m:'Shortage early warning · import decision pending'}:{s:'s-ok',t:`Grain import approved; reserves ${nf(fr,0)}% of target`,m:'Shortage warning cleared'},...top(d.reg,r=>Math.max(r.flood,r.drought),3).map(r=>({s:Math.max(r.flood,r.drought)>85?'s-c':'s-w',t:`${esc(r.n)}: ${r.flood>r.drought?'flood':'drought'} risk ${nf(Math.max(r.flood,r.drought),0)}/100`,m:'Crop loss could hit local supply within 4–6 weeks'})),{s:'s-w',t:`${esc(c.staples[4])} price rising — supply disruption at border points`,m:'Price-stability early warning'}]),{tag:'FCST'})+`</div>`+P('Flood and drought risk by '+regN(),seg('envm',[['flood','Flood'],['drought','Drought']],S.envm==='drought'?'drought':'flood')+rmap(r=>S.envm==='drought'?r.drought:r.flood,v=>nf(v,0)+' / 100 risk',v=>st(v,45,70,false),{rank:v=>v,rankTitle:'Highest risk'}),{tag:'SIM'})};
-
-V.energy=()=>{const d=D,c=d.c;const em={flood:['Flood',r=>r.flood],cyc:['Cyclone',r=>r.cyc],drought:['Drought',r=>r.drought],air:['Air quality (AQI)',r=>r.air]};const f=em[S.envm]||em.flood;
- return head('Energy & environment',`Peak demand exceeds supply by ${nf(d.k.short.val,1)} GW today; ${d.reg.filter(r=>r.flood>75).length} ${regN()}s at high flood risk`)
- +`<div class="kg">${kpiTile(d.k.short)}${kpiTile(d.k.gen)}${[K('Load-shedding (avg hours/day)',d.reg.reduce((a,r)=>a+r.outage,0)/d.reg.length,' h',{good:'down',src:c.grid}),K('Fuel reserves (days of cover)',rr(18,40),' days',{d:0,src:'Energy regulator'}),K('Natural gas production',S.c==='IN'?rr(95,100):rr(1.8,2.4),S.c==='IN'?' mmscmd':' bcf/day',{d:S.c==='IN'?0:2,src:'Petroleum ministry'}),K('Renewables share of generation',rr(4,12),'%',{src:c.grid}),K('Forest cover change (y/y)',-rr(.1,.9),'%',{d:2,src:'Forest department',kind:'EST',vol:.01}),K('Dhaka-area air quality (AQI)',top(d.reg,r=>r.air,1)[0].air,'',{d:0,good:'down',src:'Department of Environment'})].map(kpiTile).join('')}</div>`
- +`<div class="g2">${P('Peak generation vs demand, 30 days',chart([{n:'Generation',v:d.ser.gen,c:'#38c6d9'},{n:'Demand',v:d.ser.dem,c:'#ef5a5a'}],dL,' GW'),{tag:'SIM'})}${P('Generation mix',bars([['Gas',rr(40,52)],['Furnace oil',rr(15,24)],['Coal',rr(10,20)],['Imports',rr(6,12)],['Solar & wind',rr(2,5)],['Hydro',rr(1,2)]].map(([l,v])=>({l,p:v*1.6,t:nf(v,0)+'%'}))),{tag:'SIM'})}</div>`
- +P('National environmental risk map',seg('envm',Object.entries(em).map(([k,v])=>[k,v[0]]),S.envm)+rmap(r=>f[1](r),v=>S.envm==='air'?'AQI '+nf(v,0):nf(v,0)+' / 100 risk',v=>S.envm==='air'?st(v,100,170,false):st(v,45,70,false),{rank:v=>v,rankTitle:'Highest risk'}),{tag:'SIM'})};
-
-V.foreign=()=>{const d=D;
- return head('Foreign affairs & international relations',`${d.partners.length} partner engagements in the next 80 days; ${esc(d.partners.find(p=>p.st==='Watch').n)} relationship on watch`)
- +P('Key partners',table(['Partner','Status','#Trade, approx. (bn USD)','Current agenda','Next engagement'],d.partners.map(p=>[`<b>${esc(p.n)}</b>`,pill(p.st==='Watch'?'s-w':'s-ok',p.st),p.trade?nf(p.trade,p.trade<10?1:0):'—',esc(p.a),`${esc(p.nx)} · ${p.next}`]),{stack:true}),{tag:'SIM'})
- +`<div class="g2">${P('Agreements & negotiations',list([{s:'s-ok',t:`Investment protection agreement with ${esc(d.partners[3].n)}`,m:'Final legal review'},{s:'s-w',t:`Trade talks with ${esc(d.partners[0].n)}`,m:'Tariff schedules open'},{s:'s-ok',t:`Concessional loan for power transmission (${esc(d.partners[4].n)})`,m:'Signed; first disbursement next quarter'},{s:'s-w',t:'Regional energy grid cooperation',m:'Working group stalled on pricing'}]),{tag:'SIM'})}${P('Aid, conflicts & trade restrictions',list([{s:'s-ok',t:`Development aid disbursed: ${nf(rr(1.2,4.5),1)} bn USD (FYTD)`,m:'Development partners'},{s:'s-w',t:'Conflict in West Asia raising freight and insurance costs',m:isBD()?'Remittances still up 11.5% (published)':'Shipping costs up (est.)'},{s:'s-w',t:'Global export controls on advanced semiconductors',m:'Affects electronics assembly plans'},{s:'s-w',t:'Carbon border tax in a major export market',m:'Exporters need emissions reporting'}]),{tag:'SIM'})}</div>`};
-
-V.citizens=()=>{const d=D;const svc=['Passports','Land records','Public hospitals','Electricity connection','Police','Schools','Tax services'].map(l=>({l,p:rr(42,82)}));const tr=['Judiciary','Armed forces','Election commission','Police','Parliament','Local government','Media'].map(l=>({l,p:rr(35,80)}));
- return head('Citizen sentiment & public feedback',`Prices and power cuts dominate public concern; satisfaction is lowest in ${esc(top(d.reg,r=>-r.sent,1)[0].n)}`)
- +`<div class="banner info">Three kinds of evidence are kept apart: verified surveys, official complaints, and unverified social-media signals. Social signals are counted by topic and area only; no individual is monitored or profiled.</div>`
- +`<div class="g3">${P('Verified surveys',`<div class="kv">${nf(d.idx[2].v,0)}<small>/100 satisfaction</small></div><p class="note" style="margin:0 0 10px">National household survey · n = 12,400 · fieldwork ${ahead(-21)}</p><h4 style="font-size:13px;color:var(--mu);margin:0 0 8px">Service ratings</h4>${bars(svc.map(s=>({...s,c:st(s.p,65,50),t:nf(s.p,0)})))}<h4 style="font-size:13px;color:var(--mu);margin:14px 0 8px">Trust in institutions</h4>${bars(tr.map(s=>({...s,c:st(s.p,65,50),t:nf(s.p,0)+'%'})))}`,{tag:'SUR'})}`
- +P('Official complaints & grievances',`<div class="kv">${nf(d.reg.reduce((a,r)=>a+r.comp,0),0)}<small>received (30 days)</small></div><p class="note" style="margin:0 0 10px">${nf(rr(62,81),0)}% resolved · median ${ri(9,21)} days to close</p>${bars([['Electricity',30],['Land & property',22],['Health services',15],['Police',12],['Water',11],['Education',10]].map(([l,v])=>({l,p:v*3,t:v+'%'})))}`,{tag:'OFF'})
- +P('Unverified social-media signals',`<div class="lg"><span><i style="background:#b9a3ff"></i>Net sentiment<b>${nf(d.sent[29],0)}</b></span></div>${fig(line([{n:'Net sentiment',v:d.sent,c:'#b9a3ff'}],dL,{ref:0}),170)}<p class="note">−100 to +100, aggregated public posts. Not verified; can be distorted by bots and campaigns.</p>${bars([['Prices',88],['Load-shedding',71],['Flood relief',54],['Jobs',47],['Corruption',39]].map(([l,v])=>({l,p:v,c:'s-w',t:v})))}`,{tag:'UNV'})+`</div>`
- +P('Satisfaction by '+regN(),rmap(r=>r.sent,v=>nf(v,0)+' / 100 satisfaction',v=>st(v,60,45),{rank:v=>-v,rankTitle:'Least satisfied'}),{tag:'SUR'})};
-
-V.disaster=()=>{const d=D;
- return head('Disaster management & emergency response',`${d.inc.filter(x=>x.sev>=3).length} severe incidents active; ${nf(d.inc.reduce((a,x)=>a+x.aff,0),0)} people affected`,'Escalation ladder: level 1 district → 2 division → 3 national crisis cell → 4 Prime Minister. Incident data is simulated.')
- +P('Live incidents',table(['Incident','Severity','#Affected','Response','Outstanding needs','Escalation'],d.inc.map((x,i)=>[`<b>${esc(x.type)} — ${esc(x.reg)}</b><br><small>${esc(x.desc)}. ${x.id}, updated ${x.upd}</small>`,pill(x.sev>=3?'s-c':x.sev===2?'s-w':'s-ok',x.sev+' of 4'),nf(x.aff,0),`<div class="prog"><i style="width:${x.prog}%"></i></div><small>${nf(x.prog,0)}% · ${x.teams} teams · ${money(x.relief)} · ${x.shel} shelters, ${x.hosp} hospitals</small>`,esc(x.needs.join(', ')||'None'),`Level ${x.lvl} of 4${x.lvl<4?`<br><button class="btn sm" style="margin-top:4px" data-act="esc" data-v="${i}">Escalate</button>`:'<br><b style="color:var(--red)">With the PM</b>'}`]),{stack:true,w:0}),{tag:'SIM',id:'inct'})
- +`<div class="g2">${P('Incident map',rmap(r=>d.inc.filter(x=>x.reg===r.n),v=>v.length?v.map(x=>x.type+' (severity '+x.sev+')').join(', '):'No active incident',v=>!v.length?'':Math.max(...v.map(x=>x.sev))>=3?'s-c':'s-w',{legend:[['s-c','Severe'],['s-w','Moderate'],['','None']]}))}${P('Preparedness',bars([['Relief stock vs norm',rr(60,95)],['Cyclone shelters ready',rr(70,96)],['Rescue boats serviceable',rr(55,90)],['Early-warning SMS reach',rr(75,97)]].map(([l,v])=>({l,p:v,c:st(v,85,70),t:nf(v,0)+'%'}))),{tag:'SIM'})}</div>`};
-
-V.budget=()=>{const d=D,c=d.c;const B=isBD()?BD_BUDGET:{tot:c.exp*1.3,revT:c.rev*1.4,adp:c.exp*.32,int:c.exp*.17,ssn:c.exp*.15,collected:c.rev};const over=d.min.filter(m=>m.util>m.exU+8),under=d.min.filter(m=>m.util<m.exU-12);const KP=(l,v,o)=>isBD()?{pub:true,label:l,val:v,unit:' tn BDT',d:2,good:'none',kind:o.kind||'PUB',src:o.src,as:o.as,sub:o.sub}:K(l,v,' tn '+c.cur,{d:2,good:'none',vol:0,src:o.src});
- return head('National budget & government expenditure',isBD()?'Revenue is running at 72% of target while the FY27 budget is the largest on record':`${under.length} ministries are well behind their spending plan`)
- +`<div class="kg">${[KP('Annual budget FY27',B.tot,{src:'Finance Division',as:'11 Jun 2026',sub:'19% above FY26'}),KP('Revenue target',B.revT,{src:'Finance Division',as:'FY27 budget',kind:'FCST',sub:isBD()?'NBR share Tk 6.04 tn':''}),KP('NBR collected (Jul–Oct)',B.collected,{src:'NBR provisional',as:'Jul–Oct FY27',sub:'72% of period target'}),KP('Development programme (ADP)',B.adp,{src:'Planning Commission',as:'FY27 budget',kind:'FCST'}),KP('Interest payments',B.int,{src:'Finance Division',as:'FY27 budget',kind:'FCST'}),KP('Social safety net',B.ssn,{src:'Finance Division',as:'FY27 budget',kind:'FCST'})].map(kpiTile).join('')}${kpiTile(d.k.def)}${kpiTile({pub:true,label:'Relief committed by the PM today',val:isBD()?d.ops.committed*1e5:d.ops.committed*1000,unit:isBD()?' crore BDT':' bn '+c.cur,d:0,good:'none',kind:'SIM',src:'Decisions recorded this session',as:tsStr(0),sub:d.ops.committed?'Linked to the disaster response':'No relief approved yet'})}</div>`
- +`<div class="g2">${P('Ministry-wise budget use vs plan',bars(d.min.map(m=>({l:m.n,p:m.util,m:m.exU,c:m.util>m.exU+8?'s-c':m.util<m.exU-12?'s-w':'s-ok',t:nf(m.util,0)+'%'})))+'<p class="note">White marker: expected use by this point in the year. Red = ahead of plan, amber = underused. Ministry figures simulated.</p>',{tag:'SIM'})}`
- +P('Flags for independent audit & review',`<div class="bf"><h4>Overspending</h4><ul>${over.length?over.map(m=>`<li>${esc(m.n)}: ${nf(m.util,0)}% used vs ${nf(m.exU,0)}% expected</li>`).join(''):'<li>None</li>'}</ul><h4>Underused budgets</h4><ul>${under.map(m=>`<li>${esc(m.n)}: ${money(m.alloc*(m.exU-m.util)/100)} behind plan</li>`).join('')||'<li>None</li>'}</ul><h4>Procurement irregularity signals</h4><ul><li>Single-bid tenders: ${nf(rr(11,19),0)}% of contract value in ${esc(d.min[ri(0,15)].n)} (threshold 10%)</li><li>${ri(3,9)} contracts split just under the open-tender limit</li><li>Variation orders above 25% on ${ri(2,6)} projects</li></ul><h4>Subsidy breakdown</h4>${bars([['Power',rr(30,45)],['Fertiliser',rr(15,25)],['Food',rr(15,25)],['Fuel',rr(5,15)]].map(([l,v])=>({l,p:v*2,t:nf(v,0)+'%'})))}</div><p class="note">Flags are signals for review, not findings of wrongdoing. Simulated.</p>`,{tag:'SIM'})+`</div>`};
-
-const PRESETS=['What are the five biggest problems facing the country today?','Which ministry is performing the worst?','Why is inflation increasing?','Which districts need immediate healthcare investment?','What major projects are delayed?','How much government money remains unutilized?','What are the biggest economic risks over the next six months?','What decisions require my approval today?','What happens if we increase the healthcare budget by 10%?','Compare the performance of the current quarter with the previous quarter.'];
-V.advisor=()=>head("AI Prime Minister's Advisor",'Ask about the country — every answer cites the data behind it','The advisor reads this dashboard\'s data, separates published facts from simulated data, estimates and forecasts, and states its confidence. It advises only; it cannot approve or carry out any decision.')
- +P('Suggested questions',`<div class="chips" id="chips">${PRESETS.map((q,i)=>`<button data-act="ask" data-v="${i}">${esc(q)}</button>`).join('')}</div>`)
- +`<div class="chat" id="chat">${S.chat.map(m=>`<div class="msg ${m.r}">${m.r==='a'?fmtAI(m.t):esc(m.t)}</div>`).join('')}</div>`
- +`<form class="ask" id="askf"><textarea id="q" placeholder="Ask a question, e.g. Which districts should get flood relief first?" aria-label="Question"></textarea><button class="btn pri" ${S.busy?'disabled':''}>${S.busy?'Thinking…':'Ask'}</button></form><p class="note" id="aimode"></p>`;
-
-V.briefing=()=>{const b=brief();return head("Prime Minister's daily briefing",`Daily briefing — ${new Intl.DateTimeFormat('en-GB',{timeZone:C[S.c].tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())}`,'Generated automatically each morning from the dashboard.'+(isBD()?' Economic lines use published figures; operational lines are simulated.':' Simulated data.'))
- +`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="bacts"><button class="btn pri" data-act="pdf">Export as PDF</button><button class="btn" data-act="copyb">Copy as text</button><span class="note" id="pdfmsg"></span></div>`
- +P('Briefing',`<div class="bp">${b.map(s=>`<h3>${esc(s.h)}</h3><ul>${s.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`)};
-
-const NAV=[['overview','Executive Overview'],['security','National Security'],['economy','Economy'],['ministries','Ministries'],['justice','Law & Justice'],['health','Healthcare'],['education','Education'],['infrastructure','Infrastructure'],['agriculture','Agriculture & Food'],['energy','Energy & Environment'],['foreign','Foreign Affairs'],['citizens','Citizen Sentiment'],['disaster','Disaster Management'],['budget','National Budget'],['advisor','AI Advisor'],['briefing','Daily Briefing']];
-function navStat(id){const d=D;switch(id){case'overview':return st(overall(),70,55);case'security':return st(d.idx[3].v,70,55);case'economy':return st(d.idx[1].v,70,55);case'ministries':return d.min.some(m=>m.score<65)?'s-w':'s-ok';case'health':return st(d.idx[6].v,70,55);case'infrastructure':return st(d.idx[5].v,70,55);case'agriculture':return d.ops.foodRes<85?'s-w':'s-ok';case'energy':return st(d.idx[7].v,70,55);case'disaster':return d.inc.some(x=>x.sev>=3)?'s-c':'s-w';case'citizens':return st(d.idx[2].v,70,55);case'budget':return isBD()?'s-c':'';default:return''}}
-const IC={overview:'<path d="M3 12l9-8 9 8M5 10v10h14V10"/>',ministries:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',disaster:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',advisor:'<path d="M4 5h16v11H9l-5 4z"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>'};
-
-/* ---------- Render ---------- */
-function render(){
- $('#nav').innerHTML=NAV.map(([id,n])=>{const s=navStat(id);const lk=id==='security'&&ROLES[S.role].lvl<2;return`<a href="#${id}" class="${S.route===id?'on':''}" ${S.route===id?'aria-current="page"':''} data-act="closenav">${n}${lk?'<span class="lk">Locked</span>':s?`<span class="dot ${s}"></span>`:''}</a>`}).join('');
- $('#tabs').innerHTML=[['overview','Overview'],['ministries','Ministries'],['disaster','Emergencies'],['advisor','Advisor']].map(([id,n])=>`<a href="#${id}" class="${S.route===id?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg>${n}</a>`).join('')+`<button data-act="opennav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${IC.menu}</svg>All sections</button>`;
- $('#demo').textContent=isBD()?'Published + simulated data':'Simulated data';$('#ptitle').textContent=(NAV.find(n=>n[0]===S.route)||NAV[0])[1];$('#cgl').textContent=C[S.c].name+' · '+ROLES[S.role].n;
- ro.disconnect();FIG.clear();PEND=[];
- seed(S.c+S.route+TODAY.getDate());
- $('#main').innerHTML=(V[S.route]||V.overview)()+`<footer>${isBD()?'Published figures: official Bangladesh releases (BBS, Bangladesh Bank, NBR, EPB, Finance Division, PGCB) as reported, collected 3 Dec 2026. Everything marked Simulated is demonstration data.':'Demonstration build: all figures are simulated from illustrative baselines.'} In production every value is read from an authorised source with its owner, timestamp and verification status. Built by Mindnetik. <a href="#" data-act="drawer">Audit log &amp; data sources</a></footer>`;
- for(const[id,dr]of PEND){const s=document.getElementById(id);if(!s)continue;const f=()=>dr(s);FIG.set(s,f);ro.observe(s);f()}
- PEND=[];
- if(S.route==='advisor'){const ch=$('#chat');if(ch&&S.chat.length)ch.lastElementChild.scrollIntoView({block:'nearest'});setAiMode()}
- if(S.tour>=0)tourMark();
-}
-function route(){if(innerWidth<900)$('#toast').classList.remove('open');$('#top').classList.remove('open');const h=location.hash.slice(1);const r=NAV.some(n=>n[0]===h)?h:'overview';if(r!==S.route||!$('#main .sh,#main .pulse')){S.route=r;log('Opened section: '+NAV.find(n=>n[0]===r)[1]+(r==='security'&&ROLES[S.role].lvl<2?' (access denied)':''))}render();if(S.tour<0)window.scrollTo(0,0)}
-
-function drawer(tab){const el=$('#drawer');const t=tab||el.dataset.tab||'audit';el.dataset.tab=t;
- const src=isBD()?[['Consumer prices, wages, GDP','BBS','Published, monthly / annual','Collected 3 Dec 2026'],['Reserves, rates, remittances, bad loans','Bangladesh Bank','Published, weekly / monthly','Collected 3 Dec 2026'],['Revenue','NBR','Published, monthly','Collected 3 Dec 2026'],['Exports','EPB','Published, monthly','Collected 3 Dec 2026'],['Budget FY27','Finance Division','Published, annual','11 Jun 2026'],['Power generation record','Power Grid Bangladesh','Published','20 May 2026'],['District boundaries','geoBoundaries / BBS','CC BY 4.0','2020 boundaries'],['Ministries, projects, incidents, districts, indices','Demo generator','Simulated','Live in production']]:[['All figures','Demo generator','Simulated','—']];
- el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">Governance</h2><button class="btn sm" data-act="close">Close</button></div>${seg('dtab',[['audit','Audit log'],['src','Data sources'],['sec','Security model']],t)}`+
- (t==='audit'?`<p class="note" style="margin-top:0">Append-only, hash-chained record of this session (each entry includes the previous entry's hash). In production it is written to tamper-evident storage.</p>`+table(['Time (UTC)','Role','Action','Hash'],[...S.audit].reverse().map(e=>[e.t,esc(e.who),esc(e.a),`<span class="mono">${e.h}</span>`]),{stack:true}):
- t==='src'?table(['Data','Owner','Type','As of'],src.map(r=>r.map(esc)),{stack:true})+`<p class="note">Labels used throughout: ${Object.keys(KN).map(tag).join(' ')}</p>`:
- `<div class="bf"><h4>Access</h4><ul><li>Role-based access: Prime Minister (Top Secret), Cabinet Secretary (Secret), ministry analysts (Official).</li><li>Multi-factor authentication when moving to a higher clearance.</li><li>Classified material is kept in a separate system and never shown on the executive dashboard.</li></ul><h4>Data</h4><ul><li>Encrypted in transit (TLS 1.3) and at rest (AES-256), keys in a hardware security module.</li><li>Secure APIs with signed, verified pipelines from each data owner.</li><li>Each figure carries a source, date and label; conflicting sources are shown side by side; no live value is ever invented.</li><li>Manual reports for offline departments stay unverified until confirmed.</li></ul><h4>AI</h4><ul><li>The advisor answers only from dashboard data, cites it, and cannot act.</li></ul><p class="note">This demo shows these controls in the interface; the infrastructure behind them is part of a real deployment.</p></div>`);
- el.classList.add('open')}
-function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('open');const i=$('#mbox input');if(i)i.focus()}
-function closeModal(){$('#modal').classList.remove('open')}
-const navOpen=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
-
-/* ---------- Guided tour ---------- */
-const TOUR=[
- {r:'overview',sel:'#pulse',h:'The 30-second view',p:'One sentence on the state of the country, five numbers and three alarms. Each one opens the evidence. Built by Mindnetik as a decision-support demo.'},
- {r:'overview',sel:'#decs',h:'Decisions, not just data',p:'The Prime Minister approves, defers or asks for more. Try approving the relief or grain decision: the system records it but never carries it out.'},
- {r:'overview',sel:'#ripple',h:'Every section is linked',p:'Each decision ripples across the dashboard: incident response, budget, food reserves and national indices update, with links to each change.'},
- {r:'overview',sel:'#omap',h:'All 64 districts',p:'A real district map of Bangladesh. Tap any district; the most urgent are listed beside it. The same map drives health, education, crime, flood and project views.'},
- {r:'economy',sel:'.kg',h:'Published figures, honestly labelled',p:'Economic figures are real Bangladesh releases with source and date. Where two official sources disagree, both are shown. Out-of-date figures are flagged.'},
- {r:'ministries',sel:'#mrank',h:'Ministry accountability',p:'Every ministry ranked on KPIs, budget use and delivery, with a full card for each and a manual-report route for offline departments.'},
- {r:'disaster',sel:'#inct',h:'Emergency escalation',p:'Escalate an incident step by step. At level 4 it lands on the Prime Minister\'s decision list automatically.'},
- {r:'security',sel:'.banner',h:'Restricted by role',p:'National security needs Secret clearance. Changing role asks for a second factor, and every attempt is written to the audit log.'},
- {r:'advisor',sel:'#chips',h:'AI Advisor',p:'Ask in plain language. Answers cite the data used, separate published facts from simulated data and forecasts, and state confidence.'},
- {r:'briefing',sel:'#bacts',h:'Daily briefing',p:'The ten-part morning briefing writes itself from the dashboard and exports as a PDF.'}
-];
-function tourGo(i){S.tour=i;if(i<0||i>=TOUR.length){S.tour=-1;$('#tourc').classList.remove('open');document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));log('Guided tour closed');return}
- const t=TOUR[i];if(t.r==='security'&&ROLES[S.role].lvl<2){S.role='pm';$('#role').value='pm'}
- if(location.hash.slice(1)!==t.r)location.hash=t.r;else render();
- $('#tourc').innerHTML=`<small>Step ${i+1} of ${TOUR.length}</small><h4>${t.h}</h4><p>${t.p}</p><div class="row"><button class="btn sm" data-act="tourx">End tour</button><span class="sp"></span>${i?'<button class="btn sm" data-act="tourp">Back</button>':''}<button class="btn sm pri" data-act="tourn">${i===TOUR.length-1?'Finish':'Next'}</button></div>`;$('#tourc').classList.add('open')}
-function tourMark(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));const t=TOUR[S.tour];if(!t||t.r!==S.route)return;const el=$('#main '+t.sel);if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),60)}}
-
-/* ---------- AI advisor ---------- */
-function fmtAI(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm,'<b>$1</b>')}
-function context(){const d=D,k=d.k;const kk={};for(const[id,x]of Object.entries(k)){kk[id]=x.pub?{label:x.label,value:x.val,unit:x.unit,type:KN[x.kind],source:x.src,as_of:x.as,history:x.hist,sources_differ:x.conflict,out_of_date:x.stale}:{label:x.label,value:+x.val.toFixed(2),unit:x.unit,type:'Simulated',source:x.src,month_ago:+x.m[0].toFixed(2),year_ago:+x.y[0].toFixed(2)}}
- return{country:d.c.name,currency:d.c.cur,generated:tsStr(0),data_note:isBD()?'Figures typed Published are real official Bangladesh releases (as reported); everything typed Simulated is demo data.':'ALL DATA SIMULATED FOR DEMO',kpis:kk,
- indices:d.idx.map(x=>({name:x.n,score:+x.v.toFixed(0),type:'Simulated'})),
- ministries:d.min.map((m,i)=>({rank:i+1,name:m.n,score:m.score,kpi_attainment_pct:+m.att.toFixed(0),budget_alloc_tn:+m.alloc.toFixed(3),budget_used_pct:+m.util.toFixed(0),expected_used_pct:+m.exU.toFixed(0),delayed_projects:m.delayed,under_pm_review:m.review,type:'Simulated'})),
- projects:d.proj.map(p=>({name:p.name,ministry:p.ministry,district_or_region:p.reg,budget_tn:+p.budget.toFixed(3),spent_tn:+p.spent.toFixed(3),complete_pct:+p.pct.toFixed(0),planned_pct:+p.planned.toFixed(0),delay_months:p.delay,reasons:p.reasons,risk:p.risk,type:'Simulated'})),
- areas_health_top10:top(d.reg,r=>r.hneed,10).map(r=>({name:r.n,division:r.dv,bed_occupancy:+r.occ.toFixed(0),medicine_stockout_pct:+r.stock.toFixed(0),doctors_per_10k:+r.doc.toFixed(1),infant_mortality:+r.imr.toFixed(0),need_score:r.hneed})),
- areas_flood_top10:top(d.reg,r=>r.flood,10).map(r=>({name:r.n,flood_risk:+r.flood.toFixed(0)})),
- incidents:d.inc.map(x=>({type:x.type,area:x.reg,severity:x.sev,affected:x.aff,escalation:x.lvl,progress:+x.prog.toFixed(0),needs:x.needs,type_of_data:'Simulated'})),
- operations:{grain_reserve_pct_of_target:+d.ops.foodRes.toFixed(0),cyber_defence_score:+d.ops.cyber.toFixed(0),power_shortfall_today_gw:+d.k.short.val.toFixed(2)},
- pending_decisions:d.dec.map(x=>({decision:x.t,from:x.from,due:x.due,impact:x.imp,status:x.status})),
- decision_effects_today:d.rip.map(r=>({decision:r.title,effects:r.ch.map(c=>c.txt.replace(/<[^>]+>/g,''))})),
- budget:isBD()?BD_BUDGET:{annual_tn:+(d.c.exp*1.3).toFixed(2)},events_24h:d.ev.map(e=>e.t+' ('+KN[e.k]+')'),
- manual_reports_unverified:S.manual}}
-function localAnswer(i){const d=D,k=d.k;const tail='\n\nConfidence: medium · Data as of '+tsStr(0)+(isBD()?' · Published figures as dated; others simulated.':' · All figures simulated.');
- switch(i){
- case 0:return'Five biggest problems:\n'+(isBD()?`1. Fact: inflation ${nf(k.inf.val,2)}% in October, above 8% all year [BBS]\n2. Fact: NBR revenue at 72% of target, Jul–Oct [NBR]\n3. Fact: bank bad loans at ${nf(k.npl.val,2)}% [Bangladesh Bank]\n4. Simulated: ${d.inc[0].type} in ${d.inc[0].reg}, ${nf(d.inc[0].aff,0)} affected\n5. Simulated: power shortfall ${nf(k.short.val,1)} GW today`:[...d.idx].slice(0,5).sort((a,b)=>a.v-b.v).map((x,j)=>`${j+1}. Weak ${x.short}: ${nf(x.v,0)}/100`).join('\n'))+tail;
- case 1:{const m=d.min[d.min.length-1];return`Simulated data: ${m.n} ranks last with a score of ${m.score} [ministries]. KPI attainment ${nf(m.att,0)}%, budget used ${nf(m.util,0)}% vs ${nf(m.exU,0)}% expected, ${m.delayed} delayed projects.`+tail}
- case 2:return isBD()?`Fact: inflation is not rising — it eased to 8.27% in October from 8.34% in September and a 9.42% peak in May [kpis.inf].\nFact: food inflation fell to 6.40%, but non-food rose to 9.48% [kpis.finf, kpis.nfinf].\nEstimate: non-food costs (housing, utilities, transport after the fuel price rise) now drive inflation.\nConflict: October non-food is reported as 9.48% and 9.89%.`+tail:`Inflation ${nf(k.inf.val,1)}% [kpis.inf].`+tail;
- case 3:return'Highest health-need areas (simulated) [areas_health_top10]:\n'+top(d.reg,r=>r.hneed,4).map(r=>`- ${r.n}: beds ${nf(r.occ,0)}%, stock-outs ${nf(r.stock,0)}%, ${nf(r.doc,1)} doctors/10k`).join('\n')+tail;
- case 4:return'Delayed projects (simulated) [projects]:\n'+d.proj.filter(p=>p.delay>0).sort((a,b)=>b.delay-a.delay).slice(0,6).map(p=>`- ${p.name}: ${p.delay} months late (${p.reasons.join(', ')})`).join('\n')+tail;
- case 5:{const u=d.min.reduce((a,m)=>a+m.alloc*(1-m.util/100),0);return`Simulated: about ${money(u)} of ministry allocations is unspent this fiscal year [ministries].`+(isBD()?`\nFact: the FY27 budget is Tk 9.38 tn with an ADP of Tk 3.00 tn [budget].`:'')+tail}
- case 6:return isBD()?`Risks (forecast, not certain):\n- Revenue: NBR at 72% of target needs ~45% full-year growth [kpis.tax]\n- Banks: bad loans ${nf(k.npl.val,2)}% [kpis.npl]\n- Prices: non-food inflation at a 41-month high [kpis.nfinf]\n- Power: summer load-shedding hit a record 3.76 GW in August [kpis.gen]`+tail:'Risks: inflation, reserves, revenue.'+tail;
- case 7:return'Pending decisions [pending_decisions]:\n'+d.dec.filter(x=>x.status==='Pending').map(x=>`- ${x.t} (due ${x.due})`).join('\n')+'\nThe advisor cannot approve these; record your decision on the Overview.'+tail;
- case 8:{const h=minBy('Health');return`Scenario (estimate): +10% for Health adds about ${money(h.alloc*.1)} [ministries, simulated].\nAdvantages: fewer stock-outs and more staff in the highest-need districts.\nDisadvantages: Health has used only ${nf(h.util,0)}% of its budget, so absorption is a risk; adds to a ${nf(k.def.val,1)}% deficit target [kpis.def].\nAssumption: funded by reallocation, not borrowing.`+tail}
- case 9:return isBD()?`Fact: inflation averaged ${nf((8.32+8.26+8.34)/3,2)}% in Jul–Sep vs ${nf((9.04+9.42+9.16)/3,2)}% in Apr–Jun [kpis.inf].\nFact: exports were 13.09 bn USD in Jul–Sep (Q1 FY27) [EPB].\nMissing: quarterly GDP for Jul–Sep is not yet published.`+tail:'Quarterly comparison needs more data.'+tail}
- return''}
-let SAMPLE=null;
-function setAiMode(){const el=$('#aimode');if(el)el.textContent=SAMPLE?'Answers are written by Claude from this dashboard\'s data. Your first question asks for permission.':'AI model not connected in this view: answers come from built-in rules over the dashboard data.'}
-async function ask(q,pi){if(S.busy||!q.trim())return;S.chat.push({r:'u',t:q});log('Asked advisor: '+q.slice(0,80));
- if(!SAMPLE){S.chat.push({r:'a',t:pi!=null?localAnswer(pi):'The AI model is not connected in this view. Try one of the suggested questions, which are answered from built-in rules.'});render();return}
- S.busy=true;S.chat.push({r:'a',t:'Thinking…'});render();const slot=S.chat[S.chat.length-1];
- const hist=S.chat.slice(-7,-2).map(m=>(m.r==='u'?'Q: ':'A: ')+m.t.slice(0,600)).join('\n');
- const prompt=`You are the AI Prime Minister's Advisor inside a decision-support dashboard for ${D.c.name}. ${isBD()?'Items typed "Published" are real official figures with dates; items typed "Simulated" are demo data. Always say which kind each fact is.':'ALL data below is SIMULATED demo data; say so once.'}
-Rules:
-- Use only the DATA. Cite the data field after each factual claim in square brackets, e.g. [kpis.inf] or [ministries: Health].
-- Mark each point as Fact (published), Simulated, Estimate, or Forecast/Scenario.
-- Where sources_differ or out_of_date is set, mention it.
-- End with "Confidence: high/medium/low" and "Data as of: <date>".
-- Point out missing data rather than guessing.
-- For policy scenarios give advantages, disadvantages, approximate cost and likely consequences, and state assumptions.
-- You advise only. Never say you have approved, ordered or carried out anything.
-- Under 230 words. Plain text, short headings in **bold**, "- " bullets, no tables.
-${hist?'Earlier conversation:\n'+hist+'\n':''}DATA:
-${JSON.stringify(context())}
-
-Question: ${q}`;
- try{const r=await SAMPLE(prompt,{cache:false,onText:({text})=>{slot.t=text;const el=$('#chat');if(el&&el.lastElementChild)el.lastElementChild.innerHTML=fmtAI(text)}});slot.t=r.text}
- catch(e){slot.t=pi!=null?localAnswer(pi):'The AI model could not answer ('+(e&&e.code||'error')+'). Try a suggested question.';if(e&&e.code==='not_granted')SAMPLE=null}
- S.busy=false;render()}
-
-/* ---------- PDF ---------- */
-let PDFLIB=null;
-function loadJsPDF(){return PDFLIB||(PDFLIB=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf.jsPDF);s.onerror=no;document.head.appendChild(s)}))}
-async function exportPDF(){const msg=$('#pdfmsg');msg.textContent='Preparing PDF…';
- try{const J=await loadJsPDF();const doc=new J({unit:'pt',format:'a4'});const W=595,M=48;let y=64;
-  const add=(t,size,bold,col)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...(col||[20,28,45]));for(const ln of doc.splitTextToSize(t,W-M*2)){if(y>790){doc.addPage();y=60}doc.text(ln,M,y);y+=size*1.35}};
-  doc.setFillColor(10,17,32);doc.rect(0,0,W,34,'F');doc.setTextColor(238,242,248);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('NATIONAL COMMAND DASHBOARD',M,21);doc.setFont('helvetica','normal');doc.text('Mindnetik',W-M,21,{align:'right'});
-  add("PRIME MINISTER'S DAILY BRIEFING",16,true);add(`${D.c.name} · ${tsStr(0)} · Restricted`,10,false,[90,100,120]);add(isBD()?'Economic figures are published Bangladesh data as dated; operational items marked [simulated] are demonstration data.':'DEMONSTRATION — all figures are simulated.',9,true,[190,120,20]);y+=6;
-  for(const s of brief()){y+=8;add(s.h,12,true,[30,70,150]);for(const i of s.i)add('•  '+i,10.5)}
-  y+=10;add('Prepared by the National Command Dashboard, built by Mindnetik. Decisions are recorded by the Prime Minister; the system does not execute them.',8.5,false,[120,128,140]);
-  const blob=doc.output('blob');const dl=window.claude&&window.claude.use?await claude.use('downloads'):null;const fn=`PM-Daily-Briefing-${D.c.name}-${new Date().toISOString().slice(0,10)}.pdf`;
-  if(dl){await dl.save({filename:fn,data:blob});msg.textContent='PDF ready.'}else{doc.save(fn);msg.textContent='PDF downloaded.'}
-  log('Exported daily briefing as PDF')}
- catch(e){msg.textContent='PDF export was not completed'+(e&&e.code?' ('+e.code+')':'')+'.'}}
-
-/* ---------- Events ---------- */
-document.addEventListener('click',e=>{if(!e.target.closest('.ctlwrap'))$('#top').classList.remove('open');const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
- if(a==='drawer'){e.preventDefault();navOpen(false);drawer();log('Opened audit & data sources');return}
- if(a==='close'){$('#drawer').classList.remove('open');return}
- if(a==='dtab'){drawer(v);return}
- if(a==='opennav'){navOpen(true);return}
- if(a==='closenav'){navOpen(false);return}
- if(a==='ctls'){const o=$('#top').classList.toggle('open');b.setAttribute('aria-expanded',o);return}
- if(a==='closetoast'){$('#toast').classList.remove('open');return}
- if(a==='seerip'){$('#toast').classList.remove('open');setTimeout(()=>{const r=$('#ripple');if(r)r.scrollIntoView({block:'start'})},80);return}
- if(a==='decall'){S.decAll=!S.decAll;render();return}
- if(a==='tour'){$('#top').classList.remove('open');log('Guided tour started');tourGo(0);return}
- if(a==='tourn'){tourGo(S.tour+1);return}
- if(a==='tourp'){tourGo(S.tour-1);return}
- if(a==='tourx'){tourGo(-1);return}
- if(a==='tip'){const box=b.closest('.map').querySelector('.tip');const[n,dv,val]=b.dataset.tip.split('|');box.innerHTML=`<b>${esc(n)}</b>${esc(dv)}<br>${esc(val)}`;b.closest('svg').querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');return}
- if(a==='min'){S.min=+v;render();log('Viewed ministry card: '+D.min[+v].n);const mc=$('#mcard');if(mc&&innerWidth<900)mc.scrollIntoView({block:'start'});return}
- if(a==='reg'){S.reg=v==='All'||S.reg===v?'All':v;render();return}
- if(a==='pstat'){S.pstat=v;render();return}
- if(a==='envm'){S.envm=v;render();return}
- if(a==='dec'){const[id,stt]=v.split('|');const x=D.dec[+id];x.status=stt;log(`Decision recorded — ${stt}: ${x.t}`);const ch=effect(x,stt);render();ripple(`${stt} — ${x.n||x.t}`,ch);return}
- if(a==='esc'){const x=D.inc[+v];x.lvl=Math.min(4,x.lvl+1);log(`Escalated ${x.id} (${x.type}, ${x.reg}) to level ${x.lvl}`);const ch=[{txt:`${esc(x.type)} in ${esc(x.reg)} now at escalation level ${x.lvl}`,sec:'Disaster',r:'disaster'}];
-  if(x.lvl===3){x.teams+=8;ch.push({txt:'National crisis cell activated; 8 more teams',sec:'Disaster',r:'disaster'},{txt:bump(0,-1),sec:'Overview',r:'overview'})}
-  if(x.lvl===4){D.dec.unshift({k:'pmesc',inc:+v,n:`National response to the ${x.type.toLowerCase()} in ${x.reg}`,t:`Emergency escalated to PM: ${x.type} in ${x.reg} — authorise national response`,from:'Disaster Management',due:'Now',imp:'High',status:'Pending'});D.dec.forEach((d,i)=>d.id=i);ch.push({txt:'Added to the Prime Minister\'s decision list',sec:'Overview',r:'overview'})}
-  render();ripple(`Escalated: ${x.type} in ${x.reg}`,ch);return}
- if(a==='ask'){ask(PRESETS[+v],+v);return}
- if(a==='pdf'){exportPDF();return}
- if(a==='copyb'){const t=brief().map(s=>s.h.toUpperCase()+'\n'+s.i.map(x=>'- '+x).join('\n')).join('\n\n');navigator.clipboard.writeText("PM DAILY BRIEFING\n\n"+t).then(()=>{$('#pdfmsg').textContent='Copied.'},()=>{$('#pdfmsg').textContent='Copy was blocked by the browser.'});return}
- if(a==='mfacancel'){closeModal();$('#role').value=S.role;log('MFA cancelled');return}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr.cl'))e.target.click();if(e.key==='Escape'){$('#drawer').classList.remove('open');$('#top').classList.remove('open');navOpen(false);if($('#modal').classList.contains('open')){closeModal();$('#role').value=S.role}}});
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- if(f.id==='askf'){const q=$('#q').value;const pi=PRESETS.indexOf(q.trim());ask(q,pi>=0?pi:null);return}
- if(f.id==='mrf'){const fd=new FormData(f);S.manual.unshift({t:tsStr(0),min:fd.get('min'),ind:fd.get('ind'),val:fd.get('val'),by:fd.get('by')});log(`Manual report submitted for ${fd.get('min')}: ${fd.get('ind')}`);render();return}
- if(f.id==='mfaf'){const code=$('#mfa').value.trim();if(!/^\d{6}$/.test(code)){$('#mfaerr').textContent='Enter the 6-digit code.';log('MFA failed');return}S.role=f.dataset.role;closeModal();log('MFA verified — role elevated to '+ROLES[S.role].n);render()}
-});
-$('#country').addEventListener('change',e=>{S.c=e.target.value;S.min=0;S.reg='All';S.chat=[];D=build();$('#bsub').textContent='Office of the Prime Minister · '+C[S.c].name;log('Switched country configuration to '+C[S.c].name);render();tick()});
-$('#role').addEventListener('change',e=>{const nr=e.target.value;if(ROLES[nr].lvl>ROLES[S.role].lvl){modal(`<h2>Verify it's you</h2><p class="lede" style="margin:0 0 12px">Raising clearance to <b>${ROLES[nr].n}</b> needs a second factor. Enter the 6-digit code from your hardware token. <span class="note">(Demo: any 6 digits.)</span></p><form id="mfaf" data-role="${nr}"><input id="mfa" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="width:100%;font-size:20px;letter-spacing:.3em;text-align:center"><p id="mfaerr" class="note" style="color:var(--red)"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-act="mfacancel">Cancel</button><button class="btn pri">Verify</button></div></form>`)}else{S.role=nr;log('Role lowered to '+ROLES[nr].n);render()}});
-function tick(){$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:C[S.c].tz,hour:'2-digit',minute:'2-digit',weekday:'short',day:'numeric',month:'short'}).format(new Date())+' · '+C[S.c].tz.split('/')[1]}
-window.addEventListener('hashchange',route);
-D=build();$('#bsub').textContent='Office of the Prime Minister · '+C[S.c].name;log('Session started (demo sign-in, MFA verified)');tick();setInterval(tick,30000);route();
-fetch('bdmap.json').then(r=>r.json()).then(m=>{const J=x=>Array.isArray(x)?x.join(''):x;m.dist.forEach(d=>d.d=J(d.d));for(const k in m.div)m.div[k]=J(m.div[k]);MAP=m;if(isBD())render()}).catch(()=>{});
-if(window.claude&&window.claude.use){claude.use('sample').then(s=>{SAMPLE=s;setAiMode()}).catch(()=>{})}
-}
-</script>
+<script src="js/app1.js"></script>
+<script src="js/app2.js"></script>
+<script src="js/app3.js"></script>
+<script src="js/app4.js"></script>
+<script src="js/app5.js"></script>
+<script src="js/app6.js"></script>
 </body></html>
