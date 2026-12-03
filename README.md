@@ -24,7 +24,7 @@ python3 -m http.server 8000
 
 It also works on **GitHub Pages**: go to Settings → Pages → deploy from the `main` branch, root folder.
 
-Outside Claude, the AI advisor falls back to built-in rule-based answers, and "Export as PDF" falls back to "Copy as text".
+Outside Claude, the AI advisor falls back to built-in rule-based answers. Everything else, including the PDF export, works the same.
 
 ## Files
 
