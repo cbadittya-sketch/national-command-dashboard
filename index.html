@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>National Command Dashboard</title>
+<title>Health &amp; Education Digital Platform · Bangladesh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -235,33 +235,97 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
 @media(prefers-reduced-motion:reduce){.ndl{animation:none}}
 
 @media(prefers-reduced-motion:reduce){.drawer,aside{transition:none}}
+
+/* ---- Health & Education platform additions ---- */
+.ng{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mu2);margin:14px 12px 4px}
+.nowrap{white-space:nowrap}
+.pil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pc{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:inherit;text-decoration:none;border-top:3px solid var(--cyan)}
+.pc:hover{border-color:var(--blue)}.pc.s-w{border-top-color:var(--amb)}.pc.s-c{border-top-color:var(--red)}
+.pc b{font-size:14px;line-height:1.3}.pc small{font-size:12.5px;color:var(--mu);line-height:1.45}
+.pnum{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.pm{margin-top:auto;font-size:12.5px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.pc.s-ok .pm .dot{background:#10b981}.pc.s-w .pm .dot{background:#f59e0b}.pc.s-c .pm .dot{background:#ef4444}
+.pm .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.qbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kc{background:var(--pn2);border:1px solid var(--ln);border-radius:10px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.kc h4{margin:0 0 2px;font-size:12px;font-weight:600;color:var(--mu);display:flex;justify-content:space-between}
+.tok{all:unset;box-sizing:border-box;cursor:pointer;background:var(--pn);border:1px solid var(--ln);border-left:3px solid var(--blue);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;font-size:13px}
+.tok:hover,.tok:focus-visible{border-color:var(--blue);outline:none}.tok small{font-size:11.5px;color:var(--mu2)}
+.tok.done{border-left-color:#10b981;opacity:.75}
+.empty.sm{padding:10px;font-size:12px}
+.thr{display:flex;flex-direction:column;gap:14px}
+.thr label{display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.thr label span{display:flex;justify-content:space-between;gap:10px}
+.thr input[type=range]{width:100%;accent-color:var(--blue)}
+.cbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.cbar .seg{margin:0}
+.cbar input{flex:1;min-width:200px;height:38px;border:1px solid var(--ln);border-radius:8px;padding:0 12px;font:inherit;font-size:14px;background:var(--pn)}
+.catg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cc{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}
+.cc.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.cc .ch{display:flex;justify-content:space-between;align-items:center}
+.cid{font-size:12px;font-weight:700;color:var(--mu);background:var(--pn2);border-radius:6px;padding:2px 8px}
+.cc h4{margin:0;font-size:15px;line-height:1.3}
+.cc p{margin:0;font-size:13px;color:var(--mu);line-height:1.5}
+.cv{font-size:13px!important;color:var(--ink)!important}
+.ck{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;cursor:pointer;padding-top:6px;border-top:1px solid var(--ln2)}
+.ck input{width:16px;height:16px;accent-color:var(--blue)}
+a.tg{text-decoration:none}
+.gantt{display:flex;flex-direction:column;gap:12px}
+.gr{display:grid;grid-template-columns:minmax(200px,34%) 1fr;gap:16px;align-items:center}
+.gl3 b{display:block;font-size:14px}.gl3 small{font-size:12.5px;color:var(--mu);line-height:1.45}
+.gt2{position:relative;height:30px;background:var(--pn2);border-radius:6px}
+.gt2 i{position:absolute;top:4px;bottom:4px;background:var(--blue);border-radius:5px;display:flex;align-items:center;padding:0 8px;min-width:60px;box-sizing:border-box}
+.gr:nth-child(2) .gt2 i{background:var(--cyan)}.gr:nth-child(3) .gt2 i{background:#7c3aed}.gr:nth-child(4) .gt2 i{background:#64748b}
+.gt2 i span{color:#fff;font-size:12px;font-style:normal;font-weight:600;white-space:nowrap}
+.gax .gt2{background:none;height:18px}
+.axl span{position:absolute;font-size:11.5px;color:var(--mu2);transform:translateX(-50%);white-space:nowrap}
+.axl span:first-child{transform:none}.axl span:last-child{transform:translateX(-100%)}
+.ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ticks li{position:relative;padding-left:24px;font-size:14px;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border-left:2px solid #10b981;border-bottom:2px solid #10b981;transform:rotate(-45deg)}
+.gvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:16px}
+.gvc{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.gvc h4{margin:0;font-size:15px}.gvc p{margin:0;font-size:13px;color:var(--mu);line-height:1.5}
+.gvn{width:26px;height:26px;border-radius:50%;background:#2563eb14;color:var(--blue);font-weight:700;font-size:13px;display:grid;place-items:center}
+.mq{display:flex;flex-direction:column;gap:12px}
+.mqi{display:flex;flex-direction:column;gap:8px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.mqi span{font-size:14.5px;line-height:1.45}
+.mqi textarea{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:var(--pn2)}
+.mqi textarea:focus{outline:2px solid #2563eb55;background:var(--pn)}
+.aisum{background:#7c3aed0d;border:1px solid #7c3aed33;border-radius:10px;padding:12px 14px}
+.aisum p{margin:0 0 8px}
+@media(max-width:1200px){.pil{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}.gr{grid-template-columns:1fr;gap:6px}.gax{display:none}}
+@media(max-width:600px){.pil{grid-template-columns:1fr}.catg{grid-template-columns:1fr}.cbar input{min-width:0;width:100%}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table').rows[0].cells[i]?.textContent||'';c.dataset.l=(typeof L==='function'&&L()&&typeof tx==='function')?tx(t):t}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <div class="app">
 <aside id="side">
-  <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#2563eb" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#0f172a"/></svg><div><b>National Command</b><small id="bsub">Office of the Prime Minister</small></div></div>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#2563eb" stroke-width="2"/><circle cx="17" cy="17" r="9" fill="none" stroke="#0d9488" stroke-width="2"/><circle cx="17" cy="17" r="3" fill="#0f172a"/></svg><div><b>Ministry Digital Platform</b><small id="bsub">Health &amp; Education · Bangladesh</small></div></div>
   <nav id="nav" aria-label="Sections"></nav>
-  <div class="by">Built by <span class="wm">Mindnetik</span><br>AI decision-support systems</div>
+  <div class="by">Built by <span class="wm">Mindnetik</span><br>Digital government solutions</div>
 </aside>
 <div class="scrim" id="scrim" data-act="closenav"></div>
 <div>
   <div class="top" id="top">
     <button class="btn ib mn" data-act="opennav" aria-label="Open sections menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <div class="pt"><b id="ptitle">Executive Overview</b><span class="demo" id="demo">Demo data</span></div>
+    <div class="pt"><b id="ptitle">Programme Overview</b><span class="demo" id="demo">Demo data</span></div>
     <button class="btn langb" id="langb" data-act="lang" data-nt lang="bn">বাংলা</button>
     <div class="ctlwrap">
-      <button class="btn ib cg" data-act="ctls" aria-label="Country, role, tour and audit" aria-expanded="false"><span class="cgl" id="cgl"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button class="btn ib cg" data-act="ctls" aria-label="Role, tour and audit" aria-expanded="false"><span class="cgl" id="cgl"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       <div class="ctls">
-        <label class="ctl">Country <select id="country"><option value="BD">Bangladesh</option><option value="IN">India</option><option value="PK">Pakistan</option></select></label>
-        <label class="ctl">Role <select id="role"><option value="pm">Prime Minister · Top Secret</option><option value="cs">Cabinet Secretary · Secret</option><option value="an">Ministry analyst · Official</option></select></label>
+        <label class="ctl">Role <select id="role"><option value="sec">Ministry Secretary</option><option value="dir">Directorate officer</option><option value="inst">Facility / institution manager</option></select></label>
         <span class="ctl"><span class="clock" id="clock"></span></span>
         <button class="btn" data-act="tour">Guided tour</button>
         <button class="btn" data-act="drawer">Audit &amp; sources</button>
       </div>
     </div>
   </div>
-  <main id="main"><p>Loading dashboard…</p></main>
+  <main id="main"><p>Loading platform…</p></main>
 </div>
 </div>
 <nav class="tabs" id="tabs" aria-label="Quick sections"></nav>
@@ -270,10 +334,15 @@ footer{color:var(--mu2);font-size:12px;margin-top:28px;line-height:1.6}
 <div class="toast" id="toast" role="status"></div>
 <div class="tour" id="tourc" role="dialog" aria-label="Guided tour"></div>
 
-<script src="js/app1.js"></script>
-<script src="js/app2.js"></script>
-<script src="js/app3.js"></script>
-<script src="js/app4.js"></script>
-<script src="js/app5.js"></script>
-<script src="js/app6.js"></script>
+<script src="js/core.js"></script>
+<script src="js/bn0.js"></script>
+<script src="js/bn1.js"></script>
+<script src="js/bn2.js"></script>
+<script src="js/catalogue1.js"></script>
+<script src="js/catalogue2.js"></script>
+<script src="js/data.js"></script>
+<script src="js/views1.js"></script>
+<script src="js/views2.js"></script>
+<script src="js/views3.js"></script>
+<script src="js/app.js"></script>
 </body></html>
