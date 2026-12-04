@@ -42,7 +42,7 @@ const navOpen=o=>{$('#side').classList.toggle('open',o);$('#scrim').classList.to
 /* ---------- Guided tour ---------- */
 const TOUR=[
  {r:'overview',sel:'#pulse',h:'The programme at a glance',p:'Five numbers across health and education, each linked to the pilot screen that explains it. Built by Mindnetik from the Health & Education Digital Solutions Catalogue.'},
- {r:'overview',sel:'#gauges',h:'A car-style instrument cluster',p:'Six gauges show the vital signs of both ministries. The needle is today\'s reading; the coloured band shows whether it is stable, on watch or critical.'},
+ {r:'overview',sel:'#gauges',h:'Key indicators',p:'Six interactive pie charts show the vital signs of both ministries. Hover or tap a slice to see its value; the colour shows whether it is stable, on watch or critical.'},
  {r:'overview',sel:'#pilots',h:'Five priority pilots',p:'The catalogue\'s recommended starting points, each with a working demo and its live status.'},
  {r:'overview',sel:'#decs',h:'Approvals that ripple',p:'Approve the Oxytocin transfer or the stipend release and watch the supply and dropout screens change. The platform records decisions; it never acts on its own.'},
  {r:'hmis',sel:'#queue',h:'HMIS pilot',p:'Register a patient and move the token through the queue. Patients appear by token only.'},

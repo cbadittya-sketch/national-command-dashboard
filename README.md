@@ -7,9 +7,9 @@ A working demonstration of the **Health and Education Ministry Digital Solutions
 ## What it contains
 
 **Command dashboards**
-- **Programme overview:** five headline numbers, a car-style instrument cluster of six gauges, the five priority pilots with live status, approvals for the Secretary, and a 64-district map that switches between health pressure and education risk.
-- **Health command dashboard (H1, H9, H11):** gauges, KPIs, a district map, a visits trend, patients by service, and disease surveillance alerts.
-- **Education command dashboard (E1, E2, E12):** gauges, KPIs, an EMIS data-quality baseline with fix actions, a district map with four views, and completeness by division.
+- **Programme overview:** five headline numbers, six interactive pie charts of key indicators, the five priority pilots with live status, approvals for the Secretary, and a 64-district map that switches between health pressure and education risk.
+- **Health command dashboard (H1, H9, H11):** interactive pie charts, KPIs, a district map, a visits trend, patients by service, and disease surveillance alerts.
+- **Education command dashboard (E1, E2, E12):** interactive pie charts, KPIs, an EMIS data-quality baseline with fix actions, a district map with four views, and completeness by division.
 
 **Five priority pilots, each with a working demo screen**
 1. **HMIS pilot (H2, H4):** pilot hospitals, a live patient-token queue (register a patient, move them through the steps) and pilot success measures.
@@ -67,11 +67,11 @@ Principles for the live system:
 | File | Purpose |
 |---|---|
 | `index.html` | Page layout and styles |
-| `js/core.js` | Helpers, charts, gauges, map, Bengali engine |
+| `js/core.js` | Helpers, line and column charts, map, Bengali engine |
 | `js/bn0.js` … `js/bn2.js` | Bengali dictionary |
 | `js/catalogue1.js`, `js/catalogue2.js` | The 39 solutions and 5 priority pilots |
 | `js/data.js` | Simulated demo data |
-| `js/views1.js` … `js/views3.js` | The screens |
+| `js/views1.js` … `js/views3.js` | The screens (`views1.js` also holds the interactive pie charts) |
 | `js/app.js` | Navigation, approvals, tour, AI assistant, PDF |
 | `bdmap.json` | Bangladesh district boundaries (64 districts, simplified) |
 
