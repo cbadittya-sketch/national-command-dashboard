@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Health &amp; Education Digital Platform · Bangladesh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, conventional executive dashboard — plain section titles, the finding in one line, evidence below
    IDEA: a government operations console: sidebar of sections, status dots, cards of figures with sources
@@ -301,6 +301,7 @@ a.tg{text-decoration:none}
 @media(max-width:900px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}.gr{grid-template-columns:1fr;gap:6px}.gax{display:none}}
 @media(max-width:600px){.pil{grid-template-columns:1fr}.catg{grid-template-columns:1fr}.cbar input{min-width:0;width:100%}}
 </style>
+<link rel="stylesheet" href="css/theme.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table').rows[0].cells[i]?.textContent||'';c.dataset.l=(typeof L==='function'&&L()&&typeof tx==='function')?tx(t):t}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
 <div class="app">
@@ -314,16 +315,17 @@ a.tg{text-decoration:none}
   <div class="top" id="top">
     <button class="btn ib mn" data-act="opennav" aria-label="Open sections menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="pt"><b id="ptitle">Programme Overview</b><span class="demo" id="demo">Demo data</span></div>
-    <button class="btn langb" id="langb" data-act="lang" data-nt lang="bn">বাংলা</button>
+    <div class="lseg"><button class="btn langb" id="langb" data-act="lang" data-nt lang="bn">বাংলা</button><span class="lcur" aria-hidden="true"></span></div>
     <div class="ctlwrap">
       <button class="btn ib cg" data-act="ctls" aria-label="Role, tour and audit" aria-expanded="false"><span class="cgl" id="cgl"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       <div class="ctls">
-        <label class="ctl">Role <select id="role"><option value="sec">Ministry Secretary</option><option value="dir">Directorate officer</option><option value="inst">Facility / institution manager</option></select></label>
-        <span class="ctl"><span class="clock" id="clock"></span></span>
-        <button class="btn" data-act="tour">Guided tour</button>
-        <button class="btn" data-act="drawer">Audit &amp; sources</button>
+        <label class="ctl"><span class="rl">Role</span> <select id="role"><option value="sec">Ministry Secretary</option><option value="dir">Directorate officer</option><option value="inst">Facility / institution manager</option></select></label>
+        <span class="ctl ckw"><svg class="cal" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="clock" id="clock"></span></span>
+        <button class="btn tourb" data-act="tour"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0f172a"/><path d="M10 8.5v7l5.5-3.5z" fill="#fff"/></svg>Guided tour</button>
+        <button class="btn audb" data-act="drawer">Audit &amp; sources</button>
       </div>
     </div>
+    <button class="av" id="av" data-act="drawer" title="Audit log &amp; data sources" aria-label="Audit log and data sources">MS</button>
   </div>
   <main id="main"><p>Loading platform…</p></main>
 </div>
