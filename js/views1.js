@@ -43,7 +43,7 @@ function pilotMetric(r){const d=D;switch(r){
  case'eoffice':{const n=overdue().length;return{s:n>4?'s-c':'s-w',t:tr(`${n} files past deadline`,`${n}টি নথি সময়সীমা পেরিয়েছে`)}}}}
 
 V.health=()=>{const d=D,k=d.k;const tp=topN(d.reg,r=>r.hneed,8);
- return head('Health command dashboard',tr(`${N(tp[0].n)} and ${N(tp[1].n)} show the highest pressure on beds, staff and medicines`,`${N(tp[0].n)} ও ${N(tp[1].n)}-এ শয়্যা, জনবল ও ওষুধের ওপর সবচেয়ে বেশি চাপ`),tr('Catalogue solution H1, with disease surveillance (H11) and maternal and child health tracking (H9). Simulated data.','ক্যাটালগ সমাধান H1, সঙ্গে রোগ নজরদারি (H11) ও মা-শিশু স্বাস্থ্য ট্র্যাকিং (H9)। সিমুলেটেড ডেটা।'))
+ return head('Health command dashboard',tr(`${N(tp[0].n)} and ${N(tp[1].n)} show the highest pressure on beds, staff and medicines`,`${N(tp[0].n)} ও ${N(tp[1].n)}-এ শয্যা, জনবল ও ওষুধের ওপর সবচেয়ে বেশি চাপ`),tr('Catalogue solution H1, with disease surveillance (H11) and maternal and child health tracking (H9). Simulated data.','ক্যাটালগ সমাধান H1, সঙ্গে রোগ নজরদারি (H11) ও মা-শিশু স্বাস্থ্য ট্র্যাকিং (H9)। সিমুলেটেড ডেটা।'))
  +pilotBanner('hmis')
  +P('Hospital pressure gauges',gauges([{label:'Bed occupancy',v:k.occ.val,min:40,max:120,step:20,unit:'%',bands:BAND(85,95,'down',40,120)},{label:'Emergency department load',v:k.ed.val,min:40,max:120,step:20,unit:'%',bands:BAND(85,100,'down',40,120)},{label:'Doctor posts filled',v:100-k.docv.val,min:40,max:100,step:10,unit:'%',bands:BAND(70,85,'up',40,100)},{label:'Medicines available',v:k.med.val,min:50,max:100,step:10,unit:'%',bands:BAND(85,92,'up',50,100)}].map(g=>({kind:'SIM',...g}))))
  +`<div class="kg">${['visits','occ','ed','docv','med','imm','anc','alerts'].map(i=>kpiTile(k[i])).join('')}</div>`
