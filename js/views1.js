@@ -1,4 +1,43 @@
 /* ---------- Shared bits ---------- */
+/* ---------- Interactive pie charts (these replace the gauge meters and the plain donuts from core.js) ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.pie{width:100%;max-width:170px;height:auto;display:block;overflow:visible}
+.pie .sl{stroke:#fff;stroke-width:1.2;cursor:pointer;outline:none;transition:transform .18s,opacity .18s;animation:pin .5s ease-out both}
+.pie .sl.on,.pie .sl:focus-visible{transform:translate(var(--dx),var(--dy))}
+.hov .pie .sl:not(.on){opacity:.5}
+.pc1{font-size:13px;font-weight:700;fill:#0f172a}.pc2{font-size:6.5px;fill:#64748b}
+.dl2 li{cursor:pointer;border-radius:6px;padding:2px 4px;outline:none}.dl2 li.on,.dl2 li:focus-visible{background:var(--pn2)}
+.pcard .pie{max-width:150px;margin:2px auto 6px}
+.pcard .gs{min-height:2.6em}
+@keyframes pin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pie .sl{animation:none;transition:none}}
+</style>`);
+Object.assign(BN,{'Key indicators':'মূল সূচক','Hospital indicators':'হাসপাতালের সূচক','Education indicators':'শিক্ষার সূচক','Remaining':'বাকি','Free beds':'খালি শয্যা','Out of stock':'মজুদ নেই','Not yet immunised':'টিকা বাকি','Absent':'অনুপস্থিত','Vacant':'শূন্য পদ','Not reported':'প্রতিবেদন নেই','Spare capacity':'অবশিষ্ট সক্ষমতা','Did not pass':'অকৃতকার্য'});
+const PIE_R=52,PIE_r=27;let PIEN=0;
+function wedge(a0,a1){if(a1-a0>=Math.PI*2-1e-6)a1=a0+Math.PI*2-1e-4;const p=(a,r)=>[(60+r*Math.sin(a)).toFixed(2),(60-r*Math.cos(a)).toFixed(2)];const L=a1-a0>Math.PI?1:0;const A=p(a0,PIE_R),B=p(a1,PIE_R),C=p(a1,PIE_r),E=p(a0,PIE_r);return`M${A[0]} ${A[1]}A${PIE_R} ${PIE_R} 0 ${L} 1 ${B[0]} ${B[1]}L${C[0]} ${C[1]}A${PIE_r} ${PIE_r} 0 ${L} 0 ${E[0]} ${E[1]}Z`}
+function pie(segs,o={}){const id='pie'+(++PIEN);const tot=segs.reduce((a,s)=>a+Math.max(0,s.v),0)||1;let a=0;
+ const sl=segs.map((s,i)=>{const f=Math.max(0,s.v)/tot;if(f<=0)return'';const a0=a,a1=a+f*2*Math.PI;a=a1;const m=(a0+a1)/2;const pct=nf(f*100,0)+'%';
+  return`<path class="sl" d="${wedge(a0,a1)}" fill="${s.c||PAL[i%PAL.length]}" style="--dx:${(Math.sin(m)*5).toFixed(2)}px;--dy:${(-Math.cos(m)*5).toFixed(2)}px;animation-delay:${i*60}ms" data-pi="${id}|${i}" data-pl="${esc(s.l)}" data-pv="${esc(s.pv||pct)}" tabindex="0" aria-label="${esc(s.l)}: ${esc(s.pv||pct)}"><title>${esc(s.l)}: ${esc(s.pv||pct)}</title></path>`}).join('');
+ return{id,tot,svg:`<svg class="pie" id="${id}" viewBox="0 0 120 120" data-c="${esc(o.center||'')}" data-s="${esc(o.sub||'')}">${sl}<text x="60" y="${o.sub?60:64}" text-anchor="middle" class="pc1">${esc(o.center||'')}</text><text x="60" y="71" text-anchor="middle" class="pc2">${esc(o.sub||'')}</text></svg>`}}
+function donut(segs,o={}){const P=pie(segs,o);
+ return`<div class="dn">${P.svg}<ul class="dl2">${segs.map((s,i)=>{const pct=nf(Math.max(0,s.v)/P.tot*100,0)+'%';return`<li data-pi="${P.id}|${i}" data-pl="${esc(s.l)}" data-pv="${pct}" tabindex="0"><i style="background:${s.c||PAL[i%PAL.length]}"></i><span>${esc(s.l)}</span><b>${pct}</b>${s.t?`<small>${esc(s.t)}</small>`:''}</li>`}).join('')}</ul></div>`}
+function gauge(o){const v=o.v;const b=o.bands.find(([f,t])=>v>=f&&v<=t)||o.bands[v<o.bands[0][0]?0:o.bands.length-1];const s=b[2];
+ const ok=o.bands.find(x=>x[2]==='s-ok');const up=o.bands[o.bands.length-1][2]==='s-ok';const shown=Math.max(0,Math.min(100,v));const val=nf(v,o.d??0)+(o.unit||'');
+ const goal=up?tr(`Stable at ${nf(ok[0],0)}% or more`,`${nf(ok[0],0)}% বা বেশি হলে স্থিতিশীল`):tr(`Stable at ${nf(ok[1],0)}% or less`,`${nf(ok[1],0)}% বা কম হলে স্থিতিশীল`);
+ const P=pie([{l:o.label,v:shown,c:GC[s],pv:val},{l:o.rest||'Remaining',v:100-shown,c:'#e2e8f0',pv:nf(100-shown,o.d??0)+'%'}],{center:val});
+ return`<div class="gauge pcard ${s}"><div class="gl2">${esc(o.label)}</div>${P.svg}<div class="gf"><span class="pill ${s}"><span class="dot"></span>${SW[s]}</span>${o.kind?tag(o.kind):''}</div><div class="gs" data-g="${esc(goal)}">${goal}</div></div>`}
+function pieHi(t,on){const[id]=t.dataset.pi.split('|');const svg=document.getElementById(id);if(!svg)return;const root=svg.closest('.dn,.pcard')||svg.parentNode;
+ root.querySelectorAll('[data-pi]').forEach(e=>e.classList.toggle('on',on&&e.dataset.pi===t.dataset.pi));root.classList.toggle('hov',on);
+ const[c1,c2]=svg.querySelectorAll('text');const g=root.querySelector('.gs');
+ if(on){c1.textContent=t.dataset.pv;if(g)g.textContent=t.dataset.pl+': '+t.dataset.pv;else c2.textContent=''}
+ else{c1.textContent=svg.dataset.c;c2.textContent=svg.dataset.s;if(g)g.textContent=g.dataset.g}}
+const pieT=e=>e.target.closest&&e.target.closest('[data-pi]');
+document.addEventListener('mouseover',e=>{const t=pieT(e);if(t)pieHi(t,true)});
+document.addEventListener('mouseout',e=>{const t=pieT(e);if(t&&!t.contains(e.relatedTarget))pieHi(t,false)});
+document.addEventListener('focusin',e=>{const t=pieT(e);if(t)pieHi(t,true)});
+document.addEventListener('focusout',e=>{const t=pieT(e);if(t)pieHi(t,false)});
+document.addEventListener('click',e=>{const t=pieT(e);if(t)pieHi(t,!t.classList.contains('on'))});
+
 const pilotOf=r=>PILOTS.find(p=>p.r===r);
 const pilotBanner=r=>{const p=pilotOf(r);return p?`<div class="banner info"><b>${tr('Priority pilot '+p.id,'অগ্রাধিকার পাইলট '+p.id)}:</b> ${tr(p.en,p.bn)}. ${tr(p.de,p.db)} <span class="nowrap">${p.cat.map(c=>`<a href="#catalogue" data-act="catgo" data-v="${c}">${c}</a>`).join(' · ')}</span></div>`:''};
 const catName=id=>CAT.find(c=>c.id===id).n;
@@ -25,13 +64,13 @@ V.overview=()=>{const d=D,k=d.k;const so=stockOuts(),ar=atRisk().length,od=overd
  +`<section class="pulse" id="pulse"><p class="find">${tr(`Highest health pressure: ${worstH.n}. Highest education risk: ${worstE.n}.`,`স্বাস্থ্যখাতে সর্বোচ্চ চাপ: ${N(worstH.n)}। শিক্ষায় সর্বোচ্চ ঝুঁকি: ${N(worstE.n)}।`)}</p>
  <div class="p5">${five.map(x=>`<a class="pn5 ${x.s}" href="#${x.r}"><div class="l">${x.l}</div><div class="v">${x.v}<small>${x.u}</small></div><div class="m">${x.m}</div></a>`).join('')}</div>
  <div class="more"><span>${tr('Built from the Health & Education Digital Solutions Catalogue: 16 health, 16 education and 7 cross-ministry solutions.','স্বাস্থ্য ও শিক্ষা ডিজিটাল সমাধান ক্যাটালগ অনুসারে তৈরি: ১৬টি স্বাস্থ্য, ১৬টি শিক্ষা ও ৭টি আন্তঃমন্ত্রণালয় সমাধান।')}</span><a href="#catalogue">${tr('Open the solutions catalogue','সমাধান ক্যাটালগ খুলুন')}</a></div></section>`
- +P('Instrument cluster',gauges([
-  {label:'Bed occupancy',v:k.occ.val,min:40,max:120,step:20,unit:'%',bands:BAND(85,95,'down',40,120)},
-  {label:'Medicines available',v:k.med.val,min:50,max:100,step:10,unit:'%',bands:BAND(85,92,'up',50,100)},
-  {label:'Immunisation coverage',v:k.imm.val,min:50,max:100,step:10,unit:'%',bands:BAND(85,95,'up',50,100)},
-  {label:'Student attendance',v:k.att.val,min:50,max:100,step:10,unit:'%',bands:BAND(82,90,'up',50,100)},
-  {label:'Teacher posts filled',v:100-k.tvac.val,min:50,max:100,step:10,unit:'%',bands:BAND(85,93,'up',50,100)},
-  {label:'EMIS completeness',v:k.emis.val,min:40,max:100,step:10,unit:'%',bands:BAND(80,95,'up',40,100)}].map(g=>({kind:'SIM',...g})))+`<p class="note">${tr("Needles show today's reading; coloured bands mark the stable, watch and critical ranges.",'কাঁটা আজকের মান দেখায়; রঙিন অংশ স্থিতিশীল, নজরদারি ও সংকটজনক সীমা নির্দেশ করে।')}</p>`,{id:'gauges'})
+ +P('Key indicators',gauges([
+  {label:'Bed occupancy',v:k.occ.val,unit:'%',rest:'Free beds',bands:BAND(85,95,'down',40,120)},
+  {label:'Medicines available',v:k.med.val,unit:'%',rest:'Out of stock',bands:BAND(85,92,'up',50,100)},
+  {label:'Immunisation coverage',v:k.imm.val,unit:'%',rest:'Not yet immunised',bands:BAND(85,95,'up',50,100)},
+  {label:'Student attendance',v:k.att.val,unit:'%',rest:'Absent',bands:BAND(82,90,'up',50,100)},
+  {label:'Teacher posts filled',v:100-k.tvac.val,unit:'%',rest:'Vacant',bands:BAND(85,93,'up',50,100)},
+  {label:'EMIS completeness',v:k.emis.val,unit:'%',rest:'Not reported',bands:BAND(80,95,'up',40,100)}].map(g=>({kind:'SIM',...g})))+`<p class="note">${tr('Hover or tap a slice to see its value. The colour shows whether the figure is stable (green), on watch (amber) or critical (red).','মান দেখতে কোনো অংশে চাপুন বা মাউস রাখুন। রং দেখায় তথ্যটি স্থিতিশীল (সবুজ), নজরদারিতে (হলুদ) নাকি সংকটজনক (লাল)।')}</p>`,{id:'gauges'})
  +P('Priority pilots',`<div class="pil">${PILOTS.map(p=>{const m=pilotMetric(p.r);return`<a class="pc ${m.s}" href="#${p.r}"><span class="pnum">${p.id}</span><b>${tr(p.en,p.bn)}</b><small>${tr(p.de,p.db)}</small><span class="pm"><span class="dot"></span>${m.t}</span></a>`}).join('')}</div>`,{id:'pilots'})
  +`<div class="g2">${P('Approvals awaiting the Secretary',decHTML(),{id:'decs'})}${P('What your approvals changed',ripHTML(),{id:'ripple'})}</div>`
  +P('Service coverage by district',seg('mapm',[['health','Health pressure'],['edu','Education risk']],S.mapm)+(S.mapm==='edu'?rmap(r=>r.erisk,v=>'Risk score '+v,v=>st(v,45,65,false),{rank:v=>v,rankTitle:'Highest education risk'}):rmap(r=>r.hneed,(v,r)=>`Need score ${v} · beds ${nf(r.occ,0)}%`,v=>st(v,55,75,false),{rank:v=>v,rankTitle:'Needs investment first'})),{id:'omap',tag:'SIM'})};
@@ -45,7 +84,7 @@ function pilotMetric(r){const d=D;switch(r){
 V.health=()=>{const d=D,k=d.k;const tp=topN(d.reg,r=>r.hneed,8);
  return head('Health command dashboard',tr(`${N(tp[0].n)} and ${N(tp[1].n)} show the highest pressure on beds, staff and medicines`,`${N(tp[0].n)} ও ${N(tp[1].n)}-এ শয্যা, জনবল ও ওষুধের ওপর সবচেয়ে বেশি চাপ`),tr('Catalogue solution H1, with disease surveillance (H11) and maternal and child health tracking (H9). Simulated data.','ক্যাটালগ সমাধান H1, সঙ্গে রোগ নজরদারি (H11) ও মা-শিশু স্বাস্থ্য ট্র্যাকিং (H9)। সিমুলেটেড ডেটা।'))
  +pilotBanner('hmis')
- +P('Hospital pressure gauges',gauges([{label:'Bed occupancy',v:k.occ.val,min:40,max:120,step:20,unit:'%',bands:BAND(85,95,'down',40,120)},{label:'Emergency department load',v:k.ed.val,min:40,max:120,step:20,unit:'%',bands:BAND(85,100,'down',40,120)},{label:'Doctor posts filled',v:100-k.docv.val,min:40,max:100,step:10,unit:'%',bands:BAND(70,85,'up',40,100)},{label:'Medicines available',v:k.med.val,min:50,max:100,step:10,unit:'%',bands:BAND(85,92,'up',50,100)}].map(g=>({kind:'SIM',...g}))))
+ +P('Hospital indicators',gauges([{label:'Bed occupancy',v:k.occ.val,unit:'%',rest:'Free beds',bands:BAND(85,95,'down',40,120)},{label:'Emergency department load',v:k.ed.val,unit:'%',rest:'Spare capacity',bands:BAND(85,100,'down',40,120)},{label:'Doctor posts filled',v:100-k.docv.val,unit:'%',rest:'Vacant',bands:BAND(70,85,'up',40,100)},{label:'Medicines available',v:k.med.val,unit:'%',rest:'Out of stock',bands:BAND(85,92,'up',50,100)}].map(g=>({kind:'SIM',...g}))))
  +`<div class="kg">${['visits','occ','ed','docv','med','imm','anc','alerts'].map(i=>kpiTile(k[i])).join('')}</div>`
  +P('Health pressure by district',rmap(r=>r.hneed,(v,r)=>`Need score ${v} · beds ${nf(r.occ,0)}% · medicines ${nf(r.med,0)}%`,v=>st(v,55,75,false),{rank:v=>v,rankTitle:'Needs investment first'}),{tag:'SIM'})
  +`<div class="g2">${P('Facility visits, last 30 days',chart([{n:'Visits',v:d.ser.opd,d:0}],dL,''),{tag:'SIM'})}${P('Patients by service today',donut([['Outpatient',62],['Emergency',11],['Inpatient admissions',7],['Maternal care',9],['Child health',11]].map(([l,v])=>({l,v:v*rr(.9,1.1)})),{center:short(k.visits.val),sub:'visits'}),{tag:'SIM'})}</div>`
